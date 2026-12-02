@@ -11,10 +11,12 @@ RUN wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/nul
 RUN echo 'deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ noble main' | \
     tee /etc/apt/sources.list.d/kitware.list >/dev/null
 
+    
+
 RUN apt update && apt install -y libglib2.0-bin libdbus-1-3 libgtk-3-0 \
     libxcb* libxkbcommon* \
     freeglut3-dev \
-    build-essential cmake ninja-build \
+    build-essential cmake-data=4.4.5-0kitware1ubuntu24.04.1 cmake=4.4.5-0kitware1ubuntu24.04.1 ninja-build \
     fuse file
 
 RUN apt install -y software-properties-common && \
