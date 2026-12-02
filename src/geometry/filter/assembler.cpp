@@ -4,10 +4,10 @@ module;
 #include <list>
 #include <set>
 #include <nanoflann.hpp>
-#include <QVector2D>
 
 export module geometry.filter.assembler;
 
+import qt;
 import common.aggregable;
 import geometry.polyline;
 import geometry.utils;

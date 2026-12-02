@@ -1,12 +1,10 @@
 module;
 
 #include <cmath>
-#include <QVector2D>
-#include <QDebug>
-#include <QtMath>
 
 export module geometry.biarc;
 
+import qt;
 import common.aggregable;
 import geometry.bulge;
 import geometry.polyline;

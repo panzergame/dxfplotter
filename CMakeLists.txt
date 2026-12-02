@@ -152,6 +152,7 @@ set(LINK_LIBRARIES
 	geometry-filter
 	geometry-tooloperation
 	common
+	qt_module
 	serializer
 	libdxfrw
 	fmt::fmt

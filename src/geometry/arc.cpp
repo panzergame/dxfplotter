@@ -2,10 +2,10 @@ module;
 
 #include <cassert>
 #include <cmath>
-#include <QVector2D>
 
 export module geometry.arc;
 
+import qt;
 import geometry.circle;
 import geometry.utils;
 

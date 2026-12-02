@@ -1,10 +1,10 @@
 module;
 
 #include <utility>
-#include <QVector2D>
 
 export module geometry.spline;
 
+import qt;
 import geometry.bezier;
 import geometry.utils;
 

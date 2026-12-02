@@ -1,14 +1,14 @@
 module;
 
+#include <algorithm>
+#include <cmath>
 #include <variant>
 #include <vector>
-#include <QVector3D>
-import exporter.renderer.renderer;
-
-#include <QDebug>
 
 export module model.simulation;
 
+import qt;
+import exporter.renderer.renderer;
 import common.aggregable;
 import config.config;
 import geometry.arc;
@@ -17,6 +17,7 @@ import geometry.line;
 import geometry.polyline;
 import geometry.utils;
 import model.document;
+
 namespace model
 {
 

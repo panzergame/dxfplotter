@@ -2,13 +2,14 @@ module;
 
 #include <algorithm>
 #include <cmath>
+#include <cassert>
+#include <numeric>
 #include <optional>
 #include <vector>
-#include <QVector2D>
-#include <QTransform>
 
 export module geometry.polyline;
 
+import qt;
 import common.aggregable;
 import serializer.access;
 import geometry.bulge;

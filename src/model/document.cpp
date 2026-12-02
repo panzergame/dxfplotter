@@ -1,6 +1,7 @@
 module;
 
-#include <QObject>
+#include <memory>
+#include <utility>
 
 export module model.document;
 

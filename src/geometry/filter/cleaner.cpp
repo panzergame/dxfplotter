@@ -1,7 +1,9 @@
 module;
 
+#include <algorithm>
 #include <iterator>
-#include <QDebug>
+#include <list>
+#include <vector>
 
 export module geometry.filter.cleaner;
 

@@ -1,10 +1,10 @@
 module;
 
 #include <algorithm>
-#include <QVector2D>
-#include <QRectF>
 
 export module geometry.rect;
+
+import qt;
 
 namespace geometry
 {

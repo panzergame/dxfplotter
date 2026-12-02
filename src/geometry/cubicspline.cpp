@@ -1,7 +1,6 @@
 module;
 
 #include <utility>
-#include <QDebug>
 
 export module geometry.cubicspline;
 

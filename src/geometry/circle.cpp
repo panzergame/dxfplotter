@@ -1,8 +1,6 @@
-module;
-
-#include <QVector2D>
-
 export module geometry.circle;
+
+import qt;
 
 import geometry.utils;
 

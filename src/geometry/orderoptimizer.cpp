@@ -1,7 +1,6 @@
 module;
 
 #include <vector>
-#include <QVector2D>
 #include "ortools/sat/cp_model.h"
 
 module geometry.orderoptimizer;

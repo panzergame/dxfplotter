@@ -1,8 +1,3 @@
-module;
-
-#include <QDebug>
-#include <QObject>
-
 export module model.documenthistory;
 
 import model.document;

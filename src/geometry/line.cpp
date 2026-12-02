@@ -1,8 +1,6 @@
-module;
-
-#include <QVector2D>
-
 export module geometry.line;
+
+import qt;
 
 export namespace geometry
 {

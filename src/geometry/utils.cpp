@@ -8,10 +8,9 @@ module;
 #include <unordered_map>
 #include <vector>
 
-#include <QVector2D>
-#include <QVector3D>
-
 export module geometry.utils;
+
+import qt;
 
 import common.enumerate;
 

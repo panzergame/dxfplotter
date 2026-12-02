@@ -1,9 +1,10 @@
 module;
 
-#include <QObject>
+#include <cassert>
 
 export module model.documentmodelobserver;
 
+import qt;
 import model.application;
 import model.document;
 import model.task;
@@ -42,7 +43,7 @@ protected:
 		return m_document->task();
 	}
 
-private Q_SLOTS:
+private:
 	void internalDocumentChanged(Document* newDocument)
 	{
 		m_document = newDocument;

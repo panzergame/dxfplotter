@@ -1,11 +1,13 @@
 module;
 
+#include <algorithm>
 #include <map>
-#include <QVector2D>
+#include <vector>
 #include <QDebug>
 
 export module geometry.filter.removeexactduplicate;
 
+import qt;
 import common.aggregable;
 import geometry.bulge;
 import geometry.polyline;

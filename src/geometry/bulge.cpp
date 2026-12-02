@@ -6,11 +6,11 @@ module;
 #include <iomanip>
 #include <iterator>
 #include <limits>
-#include <QVector2D>
-#include <QTransform>
+#include <numeric>
 
 export module geometry.bulge;
 
+import qt;
 import common.aggregable;
 import geometry.arc;
 import geometry.cavc;

@@ -1,9 +1,10 @@
 module;
 
 #include <vector>
-#include <QVector2D>
 
 export module geometry.orderoptimizer;
+
+import qt;
 
 import common.aggregable;
 

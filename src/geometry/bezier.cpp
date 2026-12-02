@@ -1,13 +1,14 @@
 module;
 
 #include <array>
+#include <cassert>
 #include <cmath>
 #include <complex>
 #include <optional>
-#include <QVector2D>
 
 export module geometry.bezier;
 
+import qt;
 import common.aggregable;
 import geometry.biarc;
 import geometry.bulge;

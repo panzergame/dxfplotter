@@ -7,10 +7,9 @@ module;
 #include <utility>
 #include <vector>
 
-#include <QVector2D>
-
 export module geometry.tooloperation.dragknifeentry;
 
+import qt;
 import geometry.bulge;
 import geometry.polyline;
 import geometry.rect;
