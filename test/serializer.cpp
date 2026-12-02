@@ -1,6 +1,7 @@
 
 #include <cereal/cereal.hpp>
 #include <cereal/archives/json.hpp>
+#include <cereal/types/optional.hpp>
 #include <cereal/types/vector.hpp>
 
 #include <sstream>

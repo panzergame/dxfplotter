@@ -4,6 +4,7 @@ module;
 #include <cereal/archives/json.hpp>
 #include <cereal/types/map.hpp>
 #include <cereal/types/memory.hpp>
+#include <cereal/types/optional.hpp>
 #include <cereal/types/vector.hpp>
 
 export module exporter.dxfplot.exporter;
