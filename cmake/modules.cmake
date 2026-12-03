@@ -23,6 +23,7 @@ function (add_module_library lib_name)
         target_compile_options(${lib_name} PRIVATE
             -Wno-reserved-module-identifier
             -Wno-module-file-config-mismatch
+            -fmodules-reduced-bmi
         )
     endif()
 endfunction()
