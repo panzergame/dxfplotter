@@ -1,11 +1,12 @@
 module;
 
 #include <cstdint>
+#include <numeric>
 #include <utility>
-#include <QObject>
-#include <QtCore/qtmochelpers.h>
+#include <qt/mocmacros.h>
 
 export module model.toolpath;
+import qt.core;
 
 import common.aggregable;
 import geometry.polyline;

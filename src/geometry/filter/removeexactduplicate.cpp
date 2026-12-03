@@ -3,7 +3,7 @@ module;
 #include <algorithm>
 #include <map>
 #include <vector>
-#include <QDebug>
+#include <qt/loggingmacros.h>
 
 export module geometry.filter.removeexactduplicate;
 

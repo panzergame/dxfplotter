@@ -5,10 +5,10 @@ module;
 #include <cstdint>
 #include <iterator>
 #include <string>
-#include <QObject>
-#include <QtCore/qtmochelpers.h>
+#include <qt/mocmacros.h>
 
 export module model.layer;
+import qt.core;
 
 import common.aggregable;
 import common.copy;

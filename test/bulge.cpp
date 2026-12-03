@@ -1,8 +1,8 @@
 #include <gtest/gtest.h>
 
 #include <cmath>
-#include <QVector2D>
 
+import qt.core;
 import geometry.bulge;
 import geometry.rect;
 

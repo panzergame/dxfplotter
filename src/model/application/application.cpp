@@ -6,15 +6,11 @@ import importer.dxf.importer;
 import importer.dxfplot.importer;
 import exporter.gcode.exporter;
 import exporter.dxfplot.exporter;
-#include <QObject>
-#include <QDebug>
-#include <QMimeDatabase>
-#include <QStandardPaths>
-#include <QDir>
-#include <QFileInfo>
-#include <QtCore/qtmochelpers.h>
+#include <qt/mocmacros.h>
+#include <qt/loggingmacros.h>
 
 export module model.application;
+import qt.core;
 
 import common.exception;
 import config.config;

@@ -12,6 +12,6 @@ set(SRC
 )
 
 add_module_library(serializer ${SRC})
-target_link_libraries(serializer PUBLIC geometry model PRIVATE serializer_access)
+target_link_libraries(serializer PUBLIC qt-core geometry model PRIVATE serializer_access)
 
 add_module_library(serializer_access access.cpp)

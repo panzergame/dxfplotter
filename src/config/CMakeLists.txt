@@ -11,7 +11,7 @@ set(MODULE_SRC
 # config.cpp is a module implementation unit of config.config, not an interface unit.
 add_module_library(config ${MODULE_SRC} NON_MODULE_SOURCES config.cpp)
 add_dependencies(config generate-config)
-target_link_libraries(config PUBLIC yaml-cpp::yaml-cpp common geometry)
+target_link_libraries(config PUBLIC qt-core yaml-cpp::yaml-cpp common geometry)
 
 add_custom_command(
 	OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/configgen.cpp

@@ -2,12 +2,9 @@ module;
 
 #include <string>
 #include <sstream>
-#include <QVector2D>
-#include <QJsonArray>
-#include <QJsonDocument>
-#include <QJsonObject>
 
 export module exporter.gcode.metadata;
+import qt.core;
 
 import config.config;
 import geometry.rect;

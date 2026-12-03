@@ -1,8 +1,7 @@
 
-#include <QDebug>
+#include <qt/loggingmacros.h>
 
-#include <QVector2D>
-
+import qt.core;
 import geometry.bezier;
 import geometry.utils;
 

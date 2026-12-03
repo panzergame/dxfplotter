@@ -8,7 +8,7 @@ set(SRC
 
 add_module_library(model-application ${SRC})
 target_link_libraries(model-application
-	PUBLIC model
+	PUBLIC qt-core model
 	PRIVATE
 		config
 		common

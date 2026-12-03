@@ -1,8 +1,7 @@
 
-#include <QVector2D>
-#include <QtMath>
 #include <exporterfixture.h>
 
+import qt.core;
 import exporter.renderer.renderer;
 import geometry.bulge;
 import geometry.polyline;

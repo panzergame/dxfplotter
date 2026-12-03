@@ -2,7 +2,6 @@ module;
 
 #include <algorithm>
 #include <cassert>
-#include <QVector2D>
 
 #include <stack>
 #include <string>
@@ -11,6 +10,7 @@ module;
 #include <fmt/format.h>
 
 export module importer.dxf.entityimporter;
+import qt.core;
 
 import geometry.bezier;
 import geometry.biarc;

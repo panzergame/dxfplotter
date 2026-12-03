@@ -1,13 +1,10 @@
 module;
 
 #include <cassert>
-#include <QAbstractItemModel>
-#include <QItemSelectionModel>
-#include "qnamespace.h"
-#include <QIcon>
-#include <QtCore/qtmochelpers.h>
+#include <qt/mocmacros.h>
 
 export module view.task.pathlistmodel;
+import qt.widgets;
 
 import model.task;
 import model.path;

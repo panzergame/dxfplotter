@@ -3,9 +3,9 @@
 
 #include <yaml-cpp/yaml.h>
 
-#include <QVector2D>
 #include <exporterfixture.h>
 
+import qt.core;
 import common.exception;
 import exporter.dxfplot.exporter;
 import geometry.bulge;

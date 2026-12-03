@@ -1,9 +1,9 @@
 
 #include <sstream>
 
-#include <QVector2D>
 #include <exporterfixture.h>
 
+import qt.core;
 import exporter.dxfplot.exporter;
 import geometry.bulge;
 import geometry.polyline;

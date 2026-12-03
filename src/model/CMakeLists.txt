@@ -13,4 +13,4 @@ set(SRC
 )
 
 add_module_library(model ${SRC})
-target_link_libraries(model PUBLIC geometry geometry-tooloperation common PRIVATE config geometry-filter)
+target_link_libraries(model PUBLIC qt-core geometry geometry-tooloperation common PRIVATE config geometry-filter)

@@ -1,8 +1,8 @@
 
 #include <cmath>
-#include <QVector2D>
 #include <polylineutils.h>
 
+import qt.core;
 import geometry.bulge;
 import geometry.polyline;
 import geometry.utils;

@@ -4,4 +4,4 @@ set(SRC
 )
 
 add_module_library(exporter-renderer ${SRC})
-target_link_libraries(exporter-renderer PUBLIC geometry model PRIVATE config)
+target_link_libraries(exporter-renderer PUBLIC qt-core geometry model PRIVATE config)

@@ -3,8 +3,8 @@
 #include <cmath>
 #include <numbers>
 #include <optional>
-#include <QVector2D>
 
+import qt.core;
 import geometry.bulge;
 import geometry.polyline;
 import geometry.tooloperation.dragknife;

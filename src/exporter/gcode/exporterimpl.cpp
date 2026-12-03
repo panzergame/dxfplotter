@@ -3,9 +3,9 @@ module;
 #include <fstream>
 #include <string>
 
-#include <QVector2D>
 
 module exporter.gcode.exporter;
+import qt.core;
 
 import config.config;
 import config.property;

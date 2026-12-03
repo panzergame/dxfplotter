@@ -4,9 +4,10 @@ module;
 
 #include <yaml-cpp/yaml.h>
 
-#include <QDebug>
+#include <qt/loggingmacros.h>
 
 module config.config;
+import qt.core;
 
 namespace config
 {

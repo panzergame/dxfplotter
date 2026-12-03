@@ -1,7 +1,5 @@
 #include <gtest/gtest.h>
 
-#include <QDebug>
-
 import geometry.orderoptimizer;
 
 TEST(OrderOptimizer, shouldRespectGroups)

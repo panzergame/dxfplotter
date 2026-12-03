@@ -7,4 +7,4 @@ set(SRC
 )
 
 add_module_library(importer-dxf ${SRC} NON_MODULE_SOURCES importerimpl.cpp)
-target_link_libraries(importer-dxf PUBLIC common geometry model)
+target_link_libraries(importer-dxf PUBLIC qt-core common geometry model)

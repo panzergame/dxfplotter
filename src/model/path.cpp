@@ -3,11 +3,10 @@ module;
 #include <cstdint>
 #include <optional>
 #include <fmt/format.h>
-#include <QObject>
-#include <QTransform>
-#include <QtCore/qtmochelpers.h>
+#include <qt/mocmacros.h>
 
 export module model.path;
+import qt.core;
 
 import common.aggregable;
 import geometry.bulge;

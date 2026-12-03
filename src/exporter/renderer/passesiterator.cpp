@@ -1,8 +1,5 @@
-module;
-
-#include <QVector2D>
-
 export module exporter.renderer.passesiterator;
+import qt.core;
 
 import geometry.polyline;
 import geometry.utils;

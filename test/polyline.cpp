@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 
 #include <cmath>
-#include <QVector2D>
 #include <polylineutils.h>
 
+import qt.core;
 import geometry.bulge;
 import geometry.circle;
 import geometry.polyline;

@@ -1,10 +1,9 @@
 module;
 
-#include <QVector2D>
-
 #include <libdxfrw/drw_base.h>
 
 export module importer.dxf.utils;
+import qt.core;
 
 export namespace importer::dxf
 {

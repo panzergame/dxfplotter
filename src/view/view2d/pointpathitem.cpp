@@ -1,10 +1,9 @@
 module;
 
-#include <QPainter>
-#include <QStyleOptionGraphicsItem>
-#include <QtCore/qtmochelpers.h>
+#include <qt/mocmacros.h>
 
 export module view.view2d.pointpathitem;
+import qt.widgets;
 
 import view.view2d.basicpathitem;
 import view.view2d.toolpathitem;

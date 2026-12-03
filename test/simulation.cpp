@@ -1,11 +1,8 @@
 #include <gtest/gtest.h>
 
-#include <QDebug>
-
 #include <yaml-cpp/yaml.h>
 
-#include <QVector2D>
-
+import qt.core;
 import config.config;
 import geometry.bulge;
 import geometry.polyline;

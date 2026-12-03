@@ -1,11 +1,11 @@
 module;
 
 #include <cassert>
-#include <QObject>
-#include <QDebug>
-#include <QtCore/qtmochelpers.h>
+#include <optional>
+#include <qt/mocmacros.h>
 
 export module model.pathgroupsettings;
+import qt.core;
 
 import common.function;
 import model.path;

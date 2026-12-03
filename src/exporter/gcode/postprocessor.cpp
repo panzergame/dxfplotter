@@ -1,12 +1,11 @@
 module;
 
-#include <QVector2D>
-
 #include <sstream>
 #include <string>
 #include <fmt/format.h>
 
 export module exporter.gcode.postprocessor;
+import qt.core;
 
 import common.exception;
 import exporter.gcode.exporter;

@@ -1,12 +1,10 @@
 module;
 
 #include <cassert>
-#include <QAbstractItemModel>
-#include <QItemSelectionModel>
-#include <QIcon>
-#include <QtCore/qtmochelpers.h>
+#include <qt/mocmacros.h>
 
 export module view.task.layertreemodel;
+import qt.widgets;
 
 import model.task;
 import model.layer;

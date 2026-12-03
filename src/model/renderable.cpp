@@ -2,10 +2,10 @@ module;
 
 #include <string>
 #include <cstdint>
-#include <QObject>
-#include <QtCore/qtmochelpers.h>
+#include <qt/mocmacros.h>
 
 export module model.renderable;
+import qt.core;
 
 import common.aggregable;
 import geometry.polyline;

@@ -1,9 +1,9 @@
 
 #include <sstream>
 
-#include <QVector2D>
 #include <exporterfixture.h>
 
+import qt.core;
 import exporter.gcode.exporter;
 import exporter.gcode.metadata;
 import geometry.bulge;

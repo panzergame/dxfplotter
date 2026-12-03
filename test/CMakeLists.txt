@@ -46,10 +46,13 @@ if (WITH_ORTOOLS)
 	)
 endif()
 
+add_module_library(qt-test qttest.cpp)
+target_link_libraries(qt-test PUBLIC qt-core Qt6::Test)
+
 add_executable(dxfplotter-test ${SRC} main.cpp)
 
 target_include_directories(dxfplotter-test PRIVATE ${Qt5Test_INCLUDE_DIRS})
-target_link_libraries(dxfplotter-test ${LINK_LIBRARIES} Qt6::Test gtest_main)
+target_link_libraries(dxfplotter-test ${LINK_LIBRARIES} qt-test gtest_main)
 
 enable_testing()
 gtest_add_tests(TARGET dxfplotter-test)

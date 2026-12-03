@@ -6,9 +6,9 @@
 
 #include <sstream>
 
-#include <QVector2D>
 #include <exporterfixture.h>
 
+import qt.core;
 import geometry.bulge;
 import geometry.polyline;
 import geometry.tooloperation.tooloperation;

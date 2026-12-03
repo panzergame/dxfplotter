@@ -2,9 +2,9 @@ module;
 
 #include <cmath>
 #include <optional>
-#include <QVector2D>
 
 export module exporter.renderer.renderer;
+import qt.core;
 
 import config.config;
 import config.enums;

@@ -1,12 +1,9 @@
 module;
 
-#include <QGraphicsPathItem>
-#include <QStyleOptionGraphicsItem>
-#include <QPen>
-#include <QPainter>
-#include <QtCore/qtmochelpers.h>
+#include <qt/mocmacros.h>
 
 export module view.view2d.basicpathitem;
+import qt.widgets;
 
 import model.path;
 

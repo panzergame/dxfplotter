@@ -1,14 +1,11 @@
 module;
 
-#include <QGraphicsView>
-#include <QGraphicsScene>
-#include <QWheelEvent>
-#include <QMouseEvent>
-#include <QKeyEvent>
-#include <QDebug>
-#include <QtCore/qtmochelpers.h>
+#include <cmath>
+
+#include <qt/mocmacros.h>
 
 export module view.view2d.viewport;
+import qt.widgets;
 import view.view2d.basicpathitem;
 import view.view2d.pointpathitem;
 import view.view2d.polylinepathitem;

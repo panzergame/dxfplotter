@@ -1,15 +1,10 @@
 module;
 
-#include <QGraphicsPathItem>
-#include <QStyleOptionGraphicsItem>
-#include <QPainterPath>
-#include <QPen>
+#include <qt/mocmacros.h>
 
-#include <QPainter>
-#include <QDebug>
-#include <QtCore/qtmochelpers.h>
 
 export module view.view2d.polylinepathitem;
+import qt.widgets;
 
 import view.view2d.basicpathitem;
 import view.view2d.bulgepainter;

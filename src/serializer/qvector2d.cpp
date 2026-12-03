@@ -2,9 +2,9 @@ module;
 
 #include <cstdint>
 #include <cereal/cereal.hpp>
-#include <QVector2D>
 
 export module serializer.qvector2d;
+import qt.core;
 import serializer.access;
 
 export namespace serializer

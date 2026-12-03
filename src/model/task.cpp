@@ -1,11 +1,14 @@
 module;
 
+#include <algorithm>
 #include <cstdint>
 #include <iterator>
-#include <QObject>
-#include <QtCore/qtmochelpers.h>
+#include <unordered_map>
+#include <vector>
+#include <qt/mocmacros.h>
 
 export module model.task;
+import qt.core;
 
 import common.aggregable;
 import common.copy;

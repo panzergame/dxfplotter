@@ -1,7 +1,6 @@
 #include <gtest/gtest.h>
 
-#include <QSignalSpy>
-
+import qt.test;
 import geometry.polyline;
 import model.layer;
 import model.path;

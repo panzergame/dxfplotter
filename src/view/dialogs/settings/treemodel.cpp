@@ -1,10 +1,11 @@
 module;
 
-#include <QAbstractItemModel>
-#include <QDebug>
-#include <QtCore/qtmochelpers.h>
+#include <variant>
+
+#include <qt/mocmacros.h>
 
 export module view.dialogs.settings.treemodel;
+import qt.widgets;
 
 import common.aggregable;
 import config.config;

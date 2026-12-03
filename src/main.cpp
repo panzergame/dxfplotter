@@ -1,12 +1,7 @@
 
-#include <QApplication>
-#include <QCommandLineParser>
-#include <QDebug>
-#include <QFile>
-#include <QFontDatabase>
-#include <QStyleFactory>
-#include <QSurfaceFormat>
+#include <QtCore/qtresource.h>
 
+import qt.widgets;
 import model.application;
 import view.mainwindow;
 
