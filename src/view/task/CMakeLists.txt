@@ -6,6 +6,6 @@ set(SRC
 )
 
 add_module_library(view-task ${SRC})
-target_link_libraries(view-task PUBLIC model model-application PRIVATE config geometry)
+target_link_libraries(view-task PUBLIC qt-widgets model model-application PRIVATE config geometry)
 add_dependencies(view-task uic)
 

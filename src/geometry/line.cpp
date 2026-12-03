@@ -1,6 +1,6 @@
 export module geometry.line;
 
-import qt;
+import qt.core;
 
 export namespace geometry
 {

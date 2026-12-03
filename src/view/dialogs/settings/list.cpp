@@ -1,10 +1,11 @@
 module;
 
-#include <uic/dialogs/settings/ui_list.h>
-#include <QGroupBox>
-#include <QAbstractListModel>
+#include <qt/uicconfig.h>
 
 export module view.dialogs.settings.list;
+import qt.widgets;
+
+#include "uic/dialogs/settings/ui_list.h"
 
 export namespace view::settings
 {

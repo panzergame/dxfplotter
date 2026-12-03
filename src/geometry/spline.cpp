@@ -4,7 +4,7 @@ module;
 
 export module geometry.spline;
 
-import qt;
+import qt.core;
 import geometry.bezier;
 import geometry.utils;
 

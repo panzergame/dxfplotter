@@ -4,7 +4,7 @@ module;
 
 export module geometry.biarc;
 
-import qt;
+import qt.core;
 import common.aggregable;
 import geometry.bulge;
 import geometry.polyline;

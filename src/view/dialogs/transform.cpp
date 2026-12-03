@@ -1,9 +1,11 @@
 module;
 
-#include <uic/dialogs/ui_transform.h>
-#include <QDialog>
+#include <qt/uicconfig.h>
 
 export module view.dialogs.transform;
+import qt.widgets;
+
+#include "uic/dialogs/ui_transform.h"
 
 export namespace view::dialogs
 {

@@ -4,7 +4,7 @@ module;
 
 export module model.documentmodelobserver;
 
-import qt;
+import qt.core;
 import model.application;
 import model.document;
 import model.task;

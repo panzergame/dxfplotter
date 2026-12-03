@@ -4,7 +4,7 @@ module;
 
 export module geometry.orderoptimizer;
 
-import qt;
+import qt.core;
 
 import common.aggregable;
 

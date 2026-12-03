@@ -1,10 +1,5 @@
-module;
-
-#include <QGraphicsItem>
-#include <QPainter>
-#include <QDebug>
-
 export module view.view2d.rubberband;
+import qt.widgets;
 
 namespace view::view2d
 {

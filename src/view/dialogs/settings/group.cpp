@@ -1,12 +1,14 @@
 module;
 
-#include <uic/dialogs/settings/ui_group.h>
-#include <QGroupBox>
+#include <qt/uicconfig.h>
 
 export module view.dialogs.settings.group;
+import qt.widgets;
 
 import view.dialogs.settings.entry;
 import config.property;
+
+#include "uic/dialogs/settings/ui_group.h"
 
 export namespace view::settings
 {

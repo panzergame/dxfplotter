@@ -1,6 +1,6 @@
 export module geometry.circle;
 
-import qt;
+import qt.core;
 
 import geometry.utils;
 

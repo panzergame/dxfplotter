@@ -4,7 +4,7 @@ module;
 
 export module geometry.quadraticspline;
 
-import qt;
+import qt.core;
 import geometry.bezier;
 import geometry.spline;
 import geometry.utils;

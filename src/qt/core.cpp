@@ -15,7 +15,7 @@ module;
  * them into its own BMI, which costs tens of seconds per unit. Units that do not need Qt
  * macros import this module instead.
  */
-export module qt;
+export module qt.core;
 
 export
 {
@@ -33,4 +33,5 @@ export
 	// them keeps them found if unreferenced global module fragment declarations get discarded
 	// (-fmodules-reduced-bmi).
 	using ::operator<<;
+	using ::operator+;
 }

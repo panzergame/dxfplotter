@@ -10,7 +10,7 @@ module;
 
 export module geometry.bulge;
 
-import qt;
+import qt.core;
 import common.aggregable;
 import geometry.arc;
 import geometry.cavc;

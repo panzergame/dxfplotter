@@ -7,7 +7,7 @@ module;
 
 export module model.simulation;
 
-import qt;
+import qt.core;
 import exporter.renderer.renderer;
 import common.aggregable;
 import config.config;

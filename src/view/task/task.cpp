@@ -1,12 +1,11 @@
 module;
 
-#include <uic/ui_task.h>
-#include <QWidget>
-#include <QItemSelectionModel>
-#include <QLabel>
-#include <QDebug>
+#include <memory>
+
+#include <qt/uicconfig.h>
 
 export module view.task.task;
+import qt.widgets;
 import view.task.layertreemodel;
 import view.task.pathlistmodel;
 
@@ -14,6 +13,8 @@ import model.documentmodelobserver;
 import model.task;
 import model.application;
 import model.path;
+
+#include "uic/ui_task.h"
 
 export namespace view::task
 {
@@ -148,7 +149,7 @@ protected:
 		setupController();
 	}
 
-protected Q_SLOTS:
+protected:
 	void pathSelectedChanged(model::Path& path, bool selected)
 	{
 		updateItemSelection(path, selected ? QItemSelectionModel::Select : QItemSelectionModel::Deselect);

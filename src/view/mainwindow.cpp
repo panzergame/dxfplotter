@@ -1,18 +1,9 @@
 module;
 
-#include <uic/ui_mainwindow.h>
-#include <QMainWindow>
-#include <QActionGroup>
-#include <QFileDialog>
-#include <QMessageBox>
-#include <QProgressDialog>
-#include <QSplitter>
-#include <QComboBox>
-#include <QErrorMessage>
-#include <QThread>
-#include <QDebug>
+#include <qt/uicconfig.h>
 
 export module view.mainwindow;
+import qt.widgets;
 import view.view2d.basicpathitem;
 import view.dialogs.mirror;
 import view.dialogs.setorigin;
@@ -35,6 +26,8 @@ import geometry.rect;
 import model.application;
 import config.config;
 import model.document;
+
+#include "uic/ui_mainwindow.h"
 
 export namespace view
 {
@@ -185,7 +178,7 @@ public:
 		connect(&m_app, &model::Application::errorRaised, this, &MainWindow::displayError);
 	}
 
-protected Q_SLOTS:
+protected:
 	void openFile()
 	{
 		const QString fileName = QFileDialog::getOpenFileName(this);

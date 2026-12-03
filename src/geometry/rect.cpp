@@ -4,7 +4,7 @@ module;
 
 export module geometry.rect;
 
-import qt;
+import qt.core;
 
 namespace geometry
 {

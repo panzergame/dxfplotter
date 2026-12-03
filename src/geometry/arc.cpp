@@ -5,7 +5,7 @@ module;
 
 export module geometry.arc;
 
-import qt;
+import qt.core;
 import geometry.circle;
 import geometry.utils;
 

@@ -1,12 +1,10 @@
 module;
 
+#include <string>
 #include <type_traits>
-#include <QDoubleSpinBox>
-#include <QLineEdit>
-#include <QCheckBox>
-#include <QComboBox>
 
 export module view.dialogs.settings.entry;
+import qt.widgets;
 
 import common.aggregable;
 import common.enumerate;

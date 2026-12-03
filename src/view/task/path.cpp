@@ -1,9 +1,13 @@
 module;
 
-#include <uic/ui_path.h>
-#include <QWidget>
+#include <functional>
+#include <memory>
+#include <optional>
+
+#include <qt/uicconfig.h>
 
 export module view.task.path;
+import qt.widgets;
 import model.application;
 
 import model.documentmodelobserver;
@@ -11,6 +15,8 @@ import model.pathgroupsettings;
 import model.task;
 import config.config;
 import config.enums;
+
+#include "uic/ui_path.h"
 
 export namespace view::task
 {

@@ -7,5 +7,5 @@ set(SRC
 )
 
 add_module_library(view-dialogs-settings ${SRC})
-target_link_libraries(view-dialogs-settings PUBLIC common model model-application PRIVATE config geometry)
+target_link_libraries(view-dialogs-settings PUBLIC qt-widgets common model model-application PRIVATE config geometry)
 add_dependencies(view-dialogs-settings uic-dialogs-settings)

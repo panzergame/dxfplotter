@@ -1,12 +1,15 @@
 module;
 
-#include <uic/ui_profile.h>
+#include <qt/uicconfig.h>
 
 export module view.profile;
+import qt.widgets;
 
 import config.config;
 import model.documentmodelobserver;
 import model.application;
+
+#include "uic/ui_profile.h"
 
 export namespace view
 {
@@ -61,7 +64,7 @@ protected:
 			QString::fromStdString(document()->profileConfig().name())); // TODO updateTextFromProfileConfig
 	}
 
-public Q_SLOTS:
+public:
 	void configChanged([[maybe_unused]] const config::Config& config) { updateAllComboBoxesItems(); }
 
 	void currentToolTextChanged(const QString& toolName) { m_app.selectTool(toolName); }

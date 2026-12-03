@@ -1,13 +1,11 @@
 module;
 
-#include <uic/dialogs/settings/ui_settings.h>
-#include <QDialog>
-#include <QVBoxLayout>
-#include <QInputDialog>
-#include <QMessageBox>
-#include <QDebug>
+#include <memory>
+
+#include <qt/uicconfig.h>
 
 export module view.dialogs.settings.settings;
+import qt.widgets;
 import view.dialogs.settings.group;
 import view.dialogs.settings.list;
 import view.dialogs.settings.treemodel;
@@ -16,6 +14,8 @@ import config.config;
 import view.dialogs.settings.entry;
 import config.group;
 import config.list;
+
+#include "uic/dialogs/settings/ui_settings.h"
 
 export namespace view::settings
 {
@@ -69,7 +69,7 @@ public:
 
 	~Settings() = default;
 
-protected Q_SLOTS:
+protected:
 	void currentChanged(const QModelIndex& current, const QModelIndex&)
 	{
 		// Create new widget to be displayed at center

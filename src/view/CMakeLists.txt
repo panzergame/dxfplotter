@@ -14,7 +14,7 @@ set(SRC
 
 add_module_library(view ${SRC})
 target_link_libraries(view
-	PUBLIC model model-application
+	PUBLIC qt-widgets model model-application
 	PRIVATE config geometry
 		view-dialogs view-dialogs-settings view-task view-view2d)
 if (WITH_SIMULATION)

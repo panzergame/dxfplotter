@@ -7,7 +7,7 @@ module;
 
 export module geometry.filter.assembler;
 
-import qt;
+import qt.core;
 import common.aggregable;
 import geometry.polyline;
 import geometry.utils;

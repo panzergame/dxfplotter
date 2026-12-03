@@ -7,7 +7,7 @@ module;
 
 export module geometry.filter.removeexactduplicate;
 
-import qt;
+import qt.core;
 import common.aggregable;
 import geometry.bulge;
 import geometry.polyline;

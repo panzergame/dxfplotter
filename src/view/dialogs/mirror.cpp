@@ -1,9 +1,11 @@
 module;
 
-#include <uic/dialogs/ui_mirror.h>
-#include <QDialog>
+#include <qt/uicconfig.h>
 
 export module view.dialogs.mirror;
+import qt.widgets;
+
+#include "uic/dialogs/ui_mirror.h"
 
 export namespace view::dialogs
 {

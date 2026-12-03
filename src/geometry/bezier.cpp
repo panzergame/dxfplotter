@@ -8,7 +8,7 @@ module;
 
 export module geometry.bezier;
 
-import qt;
+import qt.core;
 import common.aggregable;
 import geometry.biarc;
 import geometry.bulge;

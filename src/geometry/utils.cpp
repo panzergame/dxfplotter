@@ -10,7 +10,7 @@ module;
 
 export module geometry.utils;
 
-import qt;
+import qt.core;
 
 import common.enumerate;
 

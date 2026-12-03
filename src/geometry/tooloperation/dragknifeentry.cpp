@@ -9,7 +9,7 @@ module;
 
 export module geometry.tooloperation.dragknifeentry;
 
-import qt;
+import qt.core;
 import geometry.bulge;
 import geometry.polyline;
 import geometry.rect;

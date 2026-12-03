@@ -152,7 +152,8 @@ set(LINK_LIBRARIES
 	geometry-filter
 	geometry-tooloperation
 	common
-	qt_module
+	qt-widgets
+	qt-core
 	serializer
 	libdxfrw
 	fmt::fmt
@@ -167,6 +168,7 @@ endif()
 
 include_directories(${INCLUDE_DIRS})
 
+include(cmake/uic.cmake)
 add_subdirectory(template)
 # Third party sources are plain headers and sources, scanning them for modules only costs build time.
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)

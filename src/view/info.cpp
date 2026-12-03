@@ -1,14 +1,14 @@
 module;
 
-#include <uic/ui_info.h>
-#include <QWidget>
-#include <QTimer>
-#include <QDebug>
+#include <qt/uicconfig.h>
 
 export module view.info;
+import qt.widgets;
 import view.view2d.basicpathitem;
 import model.application;
 import view.view2d.viewport;
+
+#include "uic/ui_info.h"
 
 export namespace view
 {
@@ -37,7 +37,7 @@ public:
 		connect(&m_timer, &QTimer::timeout, this, &Info::hideMessage);
 	}
 
-protected Q_SLOTS:
+protected:
 	void cursorMoved(const QPointF& position)
 	{
 		cursorX->setText(QString::number(position.x()));

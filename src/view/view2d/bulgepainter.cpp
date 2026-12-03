@@ -1,9 +1,5 @@
-module;
-
-#include <QPainterPath>
-#include <QVector2D>
-
 export module view.view2d.bulgepainter;
+import qt.widgets;
 
 import geometry.arc;
 import geometry.bulge;

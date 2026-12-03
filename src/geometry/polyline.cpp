@@ -9,7 +9,7 @@ module;
 
 export module geometry.polyline;
 
-import qt;
+import qt.core;
 import common.aggregable;
 import serializer.access;
 import geometry.bulge;

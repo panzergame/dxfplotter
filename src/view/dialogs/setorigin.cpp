@@ -1,12 +1,13 @@
 module;
 
-#include <uic/dialogs/ui_setorigin.h>
-#include <QDialog>
-#include <QButtonGroup>
+#include <qt/uicconfig.h>
 
 export module view.dialogs.setorigin;
+import qt.widgets;
 
 import geometry.rect;
+
+#include "uic/dialogs/ui_setorigin.h"
 
 export namespace view::dialogs
 {
