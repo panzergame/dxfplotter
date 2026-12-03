@@ -4,6 +4,10 @@ if (MSVC)
     add_compile_options(/wd5050)
 endif()
 
+if (CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+    add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-fmodules-reduced-bmi>)
+endif()
+
 function (add_module_library lib_name)
     cmake_parse_arguments(AML "SHARED" "" "NON_MODULE_SOURCES" ${ARGN})
     set(sources ${AML_UNPARSED_ARGUMENTS})
@@ -23,7 +27,6 @@ function (add_module_library lib_name)
         target_compile_options(${lib_name} PRIVATE
             -Wno-reserved-module-identifier
             -Wno-module-file-config-mismatch
-            -fmodules-reduced-bmi
         )
     endif()
 endfunction()
