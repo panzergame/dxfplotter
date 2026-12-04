@@ -1,5 +1,6 @@
 module;
 
+#include <optional>
 #include <vector>
 
 export module geometry.orderoptimizer;
@@ -24,13 +25,7 @@ public:
 
 	using NodesPerGroup = std::vector<Node::List>;
 
-private:
-	std::vector<int> m_order;
-
-public:
-	explicit OrderOptimizer(const NodesPerGroup& nodesPerGroup, int nbNodes);
-
-	const std::vector<int>& order() const { return m_order; }
+	static std::optional<std::vector<int>> optimize(const NodesPerGroup& nodesPerGroup, int nbNodes);
 };
 
 }

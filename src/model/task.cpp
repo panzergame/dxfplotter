@@ -3,6 +3,7 @@ module;
 #include <algorithm>
 #include <cstdint>
 #include <iterator>
+#include <optional>
 #include <unordered_map>
 #include <vector>
 #include <qt/mocmacros.h>
@@ -340,12 +341,14 @@ public:
 			: generateNodesSingleGroup(m_paths);
 
 		const int nbPath = pathCount();
-		geometry::OrderOptimizer optimizer(nodesPerGroup, nbPath);
-		const std::vector<int> order = optimizer.order();
+		const std::optional<std::vector<int>> order = geometry::OrderOptimizer::optimize(nodesPerGroup, nbPath);
+		if (!order) {
+			return;
+		}
 
 		Path::ListPtr newPaths(m_paths.size());
 		for (int i = 0; i < nbPath; ++i) {
-			newPaths[i] = m_paths[order[i]];
+			newPaths[i] = m_paths[(*order)[i]];
 		}
 
 		std::swap(m_stack, newPaths);

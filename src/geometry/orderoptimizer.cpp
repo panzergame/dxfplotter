@@ -1,5 +1,6 @@
 module;
 
+#include <optional>
 #include <vector>
 #include "ortools/sat/cp_model.h"
 
@@ -126,13 +127,13 @@ Model buildModel(const NodesPerGroup& nodesPerGroup, int nbNodes)
 	return modelBuilder.build();
 }
 
-std::vector<int> solveAndExtractOrder(const Model& model)
+std::optional<std::vector<int>> solveAndExtractOrder(const Model& model)
 {
 	const ortools::CpSolverResponse response = ortools::Solve(model.proto);
 
 	if (response.status() != ortools::CpSolverStatus::OPTIMAL
 		&& response.status() != ortools::CpSolverStatus::FEASIBLE) {
-		return {};
+		return std::nullopt;
 	}
 
 	std::vector<int> order;
@@ -156,10 +157,9 @@ std::vector<int> solveAndExtractOrder(const Model& model)
 
 }
 
-OrderOptimizer::OrderOptimizer(const NodesPerGroup& nodesPerGroup, int nbNodes)
+std::optional<std::vector<int>> OrderOptimizer::optimize(const NodesPerGroup& nodesPerGroup, int nbNodes)
 {
-	const Model model = buildModel(nodesPerGroup, nbNodes);
-	m_order = solveAndExtractOrder(model);
+	return solveAndExtractOrder(buildModel(nodesPerGroup, nbNodes));
 }
 
 }
