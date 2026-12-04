@@ -1,6 +1,6 @@
 FROM ubuntu:noble
 
-ARG QT_VERSION=6.10.0
+ARG QT_VERSION=6.12.0
 
 RUN apt update && apt install -y ca-certificates gnupg wget
 
