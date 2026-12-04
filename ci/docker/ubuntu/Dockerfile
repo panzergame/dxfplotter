@@ -33,7 +33,7 @@ RUN echo 'deb [signed-by=/usr/share/keyrings/llvm-archive-keyring.gpg] https://a
 RUN apt update && apt install -y clang-20 llvm-20
 
 RUN apt update && apt install -y wget unzip git patch python3-jinja2 python3-pip
-RUN pip install aqtinstall gcovr --break-system-packages
+RUN pip install aqtinstall cpp-coveralls --break-system-packages
 
 RUN aqt install-qt -O /opt/qt linux desktop ${QT_VERSION} \
     --archives icu qtbase qtdeclarative qtsvg qttools \
