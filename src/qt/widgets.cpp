@@ -152,6 +152,9 @@ export {
 	// QFlags operators from Q_DECLARE_OPERATORS_FOR_FLAGS are free functions in the global namespace.
 	using ::operator|;
 	using ::operator&;
+	// Same as qt.core, for the operator<< overloads declared by headers included only here
+	// (e.g. QDebug << QItemSelectionRange, needed by QMetaType for QItemSelection signals).
+	using ::operator<<;
 }
 
 export namespace Qt
