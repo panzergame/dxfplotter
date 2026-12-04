@@ -1,9 +1,9 @@
 module;
 
 #include <cstdint>
-#include <cereal/cereal.hpp>
 
 export module serializer.renderable;
+import cereal;
 import serializer.access;
 import model.renderable;
 

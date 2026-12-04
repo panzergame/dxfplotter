@@ -2,14 +2,10 @@ module;
 
 #include <algorithm>
 #include <cstdint>
-#include <utility>
-#include <cereal/cereal.hpp>
-#include <cereal/types/map.hpp>
-#include <cereal/types/vector.hpp>
-#include <cereal/types/memory.hpp>
+#include <vector>
 
 export module serializer.task;
-
+import cereal;
 import serializer.layer;
 import serializer.access;
 import model.task;

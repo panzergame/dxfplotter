@@ -1,10 +1,10 @@
 module;
 
 #include <cstdint>
-#include <cereal/cereal.hpp>
 
 export module serializer.pathsettings;
 
+import cereal;
 import model.path;
 import model.pathsettings;
 import serializer.polyline;

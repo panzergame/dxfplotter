@@ -1,10 +1,10 @@
 module;
 
 #include <cstdint>
-#include <cereal/cereal.hpp>
 
 export module serializer.layer;
 
+import cereal;
 import model.layer;
 import model.path;
 import model.renderable;

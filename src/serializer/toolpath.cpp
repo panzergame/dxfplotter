@@ -1,11 +1,9 @@
 module;
 
 #include <cstdint>
-#include <cereal/cereal.hpp>
-#include <cereal/types/vector.hpp>
 
 export module serializer.toolpath;
-
+import cereal;
 import model.toolpath;
 import serializer.toolpolyline;
 import serializer.access;

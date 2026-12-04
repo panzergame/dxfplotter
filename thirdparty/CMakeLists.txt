@@ -1,6 +1,8 @@
-add_subdirectory(cavaliercontours)
 add_subdirectory(cereal)
-add_subdirectory(fmt)
+add_module_library(cereal_module cereal.cpp)
+target_link_libraries(cereal_module PUBLIC cereal::cereal)
+
+add_subdirectory(cavaliercontours)
 add_subdirectory(libdxfrw)
 add_subdirectory(nanoflann)
 add_subdirectory(yaml-cpp)

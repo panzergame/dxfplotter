@@ -1,13 +1,9 @@
 
-#include <cereal/cereal.hpp>
-#include <cereal/archives/json.hpp>
-#include <cereal/types/optional.hpp>
-#include <cereal/types/vector.hpp>
-
 #include <sstream>
 
 #include <exporterfixture.h>
 
+import cereal;
 import qt.core;
 import geometry.bulge;
 import geometry.polyline;
@@ -66,9 +62,9 @@ TEST(Serializer, shouldSerializeBulgeWithNoDataLoose)
 
 TEST(Serializer, shouldSerializeToolPathEntries)
 {
-	const geometry::Polyline polyline({geometry::Bulge(QVector2D(0, 0), QVector2D(1, 1), 0)});
-	const geometry::Polyline entry({geometry::Bulge(QVector2D(-1, -1), QVector2D(0, 0), 0)});
-	model::ToolPath toolPath({{polyline, entry}, {polyline, std::nullopt}}, geometry::CuttingDirection::BACKWARD);
+	const geometry::Polyline polyline({ geometry::Bulge(QVector2D(0, 0), QVector2D(1, 1), 0) });
+	const geometry::Polyline entry({ geometry::Bulge(QVector2D(-1, -1), QVector2D(0, 0), 0) });
+	model::ToolPath toolPath({ { polyline, entry }, { polyline, std::nullopt } }, geometry::CuttingDirection::BACKWARD);
 
 	std::ostringstream output;
 

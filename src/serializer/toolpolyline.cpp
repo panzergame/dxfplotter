@@ -1,11 +1,9 @@
 module;
 
 #include <cstdint>
-#include <cereal/cereal.hpp>
-#include <cereal/types/optional.hpp>
 
 export module serializer.toolpolyline;
-
+import cereal;
 import geometry.tooloperation.tooloperation;
 import serializer.polyline;
 import serializer.access;

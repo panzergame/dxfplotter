@@ -1,10 +1,10 @@
 module;
 
 #include <cstdint>
-#include <cereal/cereal.hpp>
 
 export module serializer.polyline;
 
+import cereal;
 import geometry.polyline;
 import serializer.bulge;
 import serializer.access;

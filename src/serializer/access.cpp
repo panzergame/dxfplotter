@@ -1,8 +1,9 @@
 module;
 
-#include <cereal/cereal.hpp>
+#include <cstdint>
 
 export module serializer.access;
+import cereal;
 
 export namespace serializer
 {

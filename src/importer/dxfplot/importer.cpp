@@ -1,14 +1,10 @@
 module;
 
 #include <fstream>
-#include <cereal/archives/json.hpp>
-#include <cereal/types/map.hpp>
-#include <cereal/types/memory.hpp>
-#include <cereal/types/optional.hpp>
-#include <cereal/types/vector.hpp>
+#include <memory>
 
 export module importer.dxfplot.importer;
-
+import cereal;
 import common.exception;
 import config.config;
 import model.document;

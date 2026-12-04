@@ -1,10 +1,10 @@
 module;
 
 #include <cstdint>
-#include <cereal/cereal.hpp>
 
 export module serializer.bulge;
 
+import cereal;
 import geometry.bulge;
 import serializer.access;
 import serializer.qvector2d;
