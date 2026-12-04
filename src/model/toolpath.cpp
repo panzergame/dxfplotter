@@ -3,6 +3,7 @@ module;
 #include <cstdint>
 #include <numeric>
 #include <utility>
+#include <vector>
 #include <qt/mocmacros.h>
 
 export module model.toolpath;

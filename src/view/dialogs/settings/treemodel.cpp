@@ -1,6 +1,7 @@
 module;
 
 #include <variant>
+#include <vector>
 
 #include <qt/mocmacros.h>
 

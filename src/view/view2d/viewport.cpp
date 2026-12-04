@@ -1,5 +1,6 @@
 module;
 
+#include <algorithm>
 #include <cmath>
 
 #include <qt/mocmacros.h>

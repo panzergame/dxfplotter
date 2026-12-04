@@ -1,5 +1,7 @@
 module;
 
+// Qt metatype code instantiated here uses placement new, which libc++ headers do not declare transitively
+#include <new>
 #include <qt/uicconfig.h>
 
 export module view.info;

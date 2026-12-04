@@ -1,5 +1,6 @@
 module;
 
+#include <vector>
 #include <qt/mocmacros.h>
 
 export module view.view2d.toolpathitem;

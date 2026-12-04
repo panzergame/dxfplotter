@@ -2,6 +2,8 @@ module;
 
 // cavc/staticspatialindex.hpp uses std::uint32_t without including <cstdint>
 #include <cstdint>
+// cavc/vector.hpp uses std::fill without including <algorithm>, libc++ does not provide it transitively
+#include <algorithm>
 #include <cavc/mathutils.hpp>
 
 // Must precede every other cavc include so that template instantiations see them.
