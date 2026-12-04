@@ -1,20 +1,39 @@
-#include <scene.h>
+module;
 
-#include <QWidget>
+#include <memory>
 
-namespace view::simulation::internal
+export module view.simulation.internal.scene;
+
+import qt.widgets;
+import qt.q3d;
+import view.simulation.internal.tool;
+import view.simulation.internal.toolpath;
+import model.simulation;
+
+export namespace view::simulation::internal
 {
 
-Scene::Scene(const model::Simulation& simulation)
-	:m_tool(this, simulation.toolRadius(), 1.0f),
-	m_toolPath(this, simulation.approximatedToolPathToLines(0.01))
+class Scene : public Qt3DCore::QEntity
 {
-}
+private:
+	Tool m_tool;
+	std::unique_ptr<ToolPath> m_toolPath;
 
-void Scene::setToolPosition(const model::Simulation::ToolPathPoint3D& position)
-{
-	m_tool.setPosition(position);
-}
+public:
+	explicit Scene()
+		: m_tool(this, 1.0f)
+	{
+	}
+
+	// Entities are updated in place rather than the whole scene being recreated: Qt3D RHI renderer
+	// crashes when tool and tool path entities (with different materials) are created in the same frame.
+	void setSimulation(const model::Simulation& simulation)
+	{
+		m_tool.setRadius(simulation.toolRadius());
+		m_toolPath = std::make_unique<ToolPath>(this, simulation.approximatedToolPathToLines(0.01));
+	}
+
+	void setToolPosition(const model::Simulation::ToolPathPoint3D& position) { m_tool.setPosition(position); }
+};
 
 }
-

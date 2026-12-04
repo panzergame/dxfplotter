@@ -1,8 +1,9 @@
-#include <geometry/utils.h>
-#include <geometry/bulge.h>
 
-#include <QDebug>
-#include <QtMath>
+#include <qt/loggingmacros.h>
+
+import qt.core;
+import geometry.bulge;
+import geometry.utils;
 
 int main()
 {

@@ -1,0 +1,31 @@
+module;
+
+#include <cstdint>
+
+export module serializer.path;
+
+import cereal;
+import model.path;
+import serializer.toolpath;
+import serializer.pathsettings;
+import model.renderable;
+import serializer.renderable;
+import serializer.access;
+
+export namespace serializer
+{
+
+template<>
+struct Access<model::Path>
+{
+	template<class Archive>
+	void serialize(Archive& archive, model::Path& path, [[maybe_unused]] std::uint32_t const version) const
+	{
+		archive(cereal::make_nvp("renderable", cereal::base_class<model::Renderable>(&path)));
+		archive(cereal::make_nvp("base_polyline", path.m_basePolyline));
+		archive(cereal::make_nvp("tool_path", path.m_toolPath));
+		archive(cereal::make_nvp("settings", path.m_settings));
+	}
+};
+
+}
