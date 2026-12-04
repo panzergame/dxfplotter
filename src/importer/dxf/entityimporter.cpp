@@ -7,7 +7,7 @@ module;
 #include <string>
 #include <vector>
 #include <libdxfrw/drw_entities.h>
-#include <fmt/format.h>
+#include <format>
 
 export module importer.dxf.entityimporter;
 import qt.core;
@@ -252,7 +252,7 @@ inline void EntityImporter<DRW_Spline>::operator()(const DRW_Spline& spline)
 			break;
 		}
 		default: {
-			throw std::logic_error(fmt::format("Conversion of {}d spline not implemented", degree));
+			throw std::logic_error(std::format("Conversion of {}d spline not implemented", degree));
 			break;
 		}
 	}

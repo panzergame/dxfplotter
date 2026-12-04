@@ -105,7 +105,6 @@ set(INCLUDE_DIRS
 	thirdparty
 	thirdparty/cereal/include
 	thirdparty/cavaliercontours/include
-	thirdparty/fmt/include
 	thirdparty/nanoflann/include
 	thirdparty/units/include
 	thirdparty/or-tools
@@ -139,7 +138,6 @@ set(LINK_LIBRARIES
 	qt-core
 	serializer
 	libdxfrw
-	fmt::fmt
 	Qt6::Widgets
 	Qt6::Svg
 )
@@ -152,13 +150,11 @@ endif()
 include_directories(${INCLUDE_DIRS})
 
 include(cmake/uic.cmake)
-add_subdirectory(template)
-# Third party sources are plain headers and sources, scanning them for modules only costs build time.
-set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
-add_subdirectory(thirdparty EXCLUDE_FROM_ALL)
-set(CMAKE_CXX_SCAN_FOR_MODULES ${CMAKE_CXX_MODULE_DYNDEP})
-
 include(cmake/modules.cmake)
+
+add_subdirectory(template)
+add_subdirectory(thirdparty EXCLUDE_FROM_ALL)
+
 
 add_subdirectory(resource)
 add_subdirectory(src)

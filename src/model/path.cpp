@@ -1,8 +1,8 @@
 module;
 
 #include <cstdint>
+#include <format>
 #include <optional>
-#include <fmt/format.h>
 #include <qt/mocmacros.h>
 
 export module model.path;
@@ -62,7 +62,7 @@ public:
 
 		for (int i = 0; i < size; ++i) {
 			static constexpr char pathNameFormat[] = "({}) {}";
-			const std::string pathName = fmt::format(pathNameFormat, layerName, i);
+			const std::string pathName = std::format(pathNameFormat, layerName, i);
 			paths[i].reset(new Path(std::move(polylines[i]), pathName, settings));
 		}
 
