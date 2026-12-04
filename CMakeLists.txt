@@ -77,25 +77,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(TEMPLATE_DIR ${PROJECT_SOURCE_DIR}/template)
 
 if (CODE_COVERAGE)
-	# gcov must match the compiler that produced the notes files, and plain `gcov`
-	# resolves to the distribution default. Mismatched versions make gcovr reject
-	# every .gcno.
-	string(REGEX MATCH "^[0-9]+" COMPILER_MAJOR_VERSION "${CMAKE_CXX_COMPILER_VERSION}")
-	if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-		find_program(GCOV_PATH NAMES gcov-${COMPILER_MAJOR_VERSION} gcov REQUIRED)
-	elseif (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-		find_program(LLVM_COV_PATH NAMES llvm-cov-${COMPILER_MAJOR_VERSION} llvm-cov REQUIRED)
-		# gcovr splits this option, so the gcov emulation subcommand can be embedded.
-		set(GCOV_PATH "${LLVM_COV_PATH} gcov" CACHE STRING "gcov executable used by gcovr")
-	endif()
-
-	include(cmake/CodeCoverage.cmake)
-	set(GCOVR_ADDITIONAL_ARGS --print-summary --xml coverage.xml --exclude-unreachable-branches)
-
-	append_coverage_compiler_flags()
-
-	# Generated sources (moc, qrc, configgen) live in the binary directory.
-	setup_target_for_coverage_gcovr_html(NAME coverage EXCLUDE thirdparty ${CMAKE_BINARY_DIR})
+	add_compile_options(--coverage)
+	add_link_options(--coverage)
 endif()
 
 find_package(Python 3.10 REQUIRED)
