@@ -5,7 +5,7 @@ on:
       - "**"
 
 jobs:
-  static_analysis:
+  build:
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/${{ github.repository }}/ubuntu:develop
@@ -14,10 +14,10 @@ jobs:
         uses: actions/checkout@v2
         with:
           submodules: true
-      - name: Build and scan
-        run: ci/buildsonarcloud.sh
+      - name: Build
+        run: ci/buildlinux.sh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}  
+          COVERALLS_REPO_TOKEN: ${{ secrets.COVERALLS_REPO_TOKEN }}  
 
 

@@ -46,12 +46,6 @@ ENV QTDIR="/opt/qt/${QT_VERSION}/gcc_64"
 ENV PATH="${QTDIR}/bin:$PATH"
 ENV LD_LIBRARY_PATH="${QTDIR}/lib:$LD_LIBRARY_PATH"
 
-RUN wget http://sonarcloud.io/static/cpp/build-wrapper-linux-x86.zip
-RUN unzip build-wrapper-linux-x86.zip -d /opt
-
-RUN wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-8.5.0.16571-linux-x64.zip
-RUN unzip sonar-scanner-cli-8.5.0.16571-linux-x64.zip -d /opt
-
 RUN wget https://github.com/google/or-tools/releases/download/v9.10/or-tools_amd64_ubuntu-24.04_cpp_v9.10.4067.tar.gz
 RUN tar -C /opt --strip-components=1 -xvf or-tools_amd64_ubuntu-24.04_cpp_v9.10.4067.tar.gz
 
