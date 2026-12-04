@@ -107,7 +107,6 @@ set(INCLUDE_DIRS
 	thirdparty/cavaliercontours/include
 	thirdparty/nanoflann/include
 	thirdparty/units/include
-	thirdparty/or-tools
 	template
 	${CMAKE_BINARY_DIR}/src
 	${CMAKE_BINARY_DIR}/template
