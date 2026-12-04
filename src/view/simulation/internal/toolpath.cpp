@@ -1,16 +1,12 @@
 module;
 
-#include <Qt3DCore/QEntity>
-#include <QGeometry>
-#include <QGeometryRenderer>
-#include <QAttribute>
-#include <QBuffer>
-#include <Qt3DExtras/QPerVertexColorMaterial>
-#include <QByteArray>
-#include <QDebug>
+#include <cstdint>
+#include <bit>
 
 export module view.simulation.internal.toolpath;
 
+import qt.core;
+import qt.q3d;
 import model.simulation;
 
 export namespace view::simulation::internal
@@ -37,17 +33,17 @@ class ToolPath : public Qt3DCore::QEntity
 private:
 	void createPolylineFromPoints(const model::Simulation::ToolPathPoint3D::List& points)
 	{
-		static const uint32_t colorsByMoveType[]
-			= { (uint32_t)QColor(255, 69, 0).value(), (uint32_t)QColor(72, 61, 139).value() };
+		static const std::uint32_t colorsByMoveType[]
+			= { (std::uint32_t)QColor(255, 69, 0).value(), (std::uint32_t)QColor(72, 61, 139).value() };
 
 		const int nbPoints = points.size();
 
 		QByteArray packedPointsArray(sizeof(PackedVector3D) * nbPoints, Qt::Uninitialized);
-		QByteArray colorsArray(sizeof(uint32_t) * nbPoints, Qt::Uninitialized);
-		QByteArray indicesArray(sizeof(uint32_t) * nbPoints, Qt::Uninitialized);
+		QByteArray colorsArray(sizeof(std::uint32_t) * nbPoints, Qt::Uninitialized);
+		QByteArray indicesArray(sizeof(std::uint32_t) * nbPoints, Qt::Uninitialized);
 		PackedVector3D* const packedPoints = std::bit_cast<PackedVector3D*>(packedPointsArray.data());
-		uint32_t* const colors = std::bit_cast<uint32_t*>(colorsArray.data());
-		uint32_t* const indices = std::bit_cast<uint32_t*>(indicesArray.data());
+		std::uint32_t* const colors = std::bit_cast<std::uint32_t*>(colorsArray.data());
+		std::uint32_t* const indices = std::bit_cast<std::uint32_t*>(indicesArray.data());
 
 		for (int i = 0; i < nbPoints; ++i) {
 			const model::Simulation::ToolPathPoint3D& point = points[i];

@@ -1,11 +1,11 @@
 module;
 
 #include "uic/simulation/ui_simulation.h"
-#include <QWidget>
-#include <QTimer>
-#include <QDate>
 
 export module view.simulation.simulation;
+
+import qt.core;
+import qt.widgets;
 import view.simulation.internal.scene;
 import view.simulation.internal.viewport;
 

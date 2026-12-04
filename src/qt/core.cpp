@@ -19,6 +19,7 @@ module;
 #include <QtGui/QTransform>
 #include <QtGui/QVector2D>
 #include <QtGui/QVector3D>
+#include <QtGui/QColor>
 #include <QtCore/QtMath>
 
 /* Qt is included textually only here. A unit that both includes a Qt header and imports a
@@ -28,9 +29,11 @@ module;
  */
 export module qt.core;
 
-export
-{
+export {
+	using ::QByteArray;
+	using ::QColor;
 	using ::QDebug;
+	using ::qDegreesToRadians;
 	using ::QDir;
 	using ::QFileInfo;
 	using ::QJsonArray;
@@ -44,14 +47,13 @@ export
 	using ::QMimeType;
 	using ::QObject;
 	using ::QPointF;
+	using ::qRadiansToDegrees;
 	using ::QRectF;
 	using ::QStandardPaths;
 	using ::QString;
 	using ::QTransform;
 	using ::QVector2D;
 	using ::QVector3D;
-	using ::qDegreesToRadians;
-	using ::qRadiansToDegrees;
 	// Free operator<< overloads (e.g. QDebug << QVector2D) are not hidden friends, exporting
 	// them keeps them found if unreferenced global module fragment declarations get discarded
 	// (-fmodules-reduced-bmi).
@@ -64,30 +66,35 @@ export
 // Names referenced by moc generated code, included in the purview of Q_OBJECT units.
 export namespace QtMocConstants
 {
-	using QtMocConstants::OutputRevision;
-	using enum QtMocConstants::PropertyFlags;
-	using enum QtMocConstants::MethodFlags;
-	using enum QtMocConstants::MetaObjectFlag;
-	using enum QtMocConstants::MetaDataFlags;
-	using enum QtMocConstants::EnumFlags;
-	using QtMocConstants::PropertyFlags;
-	using QtMocConstants::MethodFlags;
-	using QtMocConstants::MetaObjectFlag;
-	using QtMocConstants::MetaDataFlags;
-	using QtMocConstants::EnumFlags;
-	using QtMocConstants::DefaultPropertyFlags;
+using QtMocConstants::OutputRevision;
+using enum QtMocConstants::PropertyFlags;
+using enum QtMocConstants::MethodFlags;
+using enum QtMocConstants::MetaObjectFlag;
+using enum QtMocConstants::MetaDataFlags;
+using enum QtMocConstants::EnumFlags;
+using QtMocConstants::DefaultPropertyFlags;
+using QtMocConstants::EnumFlags;
+using QtMocConstants::MetaDataFlags;
+using QtMocConstants::MetaObjectFlag;
+using QtMocConstants::MethodFlags;
+using QtMocConstants::PropertyFlags;
 }
 
 export namespace QtMocHelpers
 {
-	using QtMocHelpers::EnumData;
-	using QtMocHelpers::MethodData;
-	using QtMocHelpers::PropertyData;
-	using QtMocHelpers::SignalData;
-	using QtMocHelpers::SlotData;
-	using QtMocHelpers::StringRefStorage;
-	using QtMocHelpers::UintData;
-	using QtMocHelpers::indexOfMethod;
-	using QtMocHelpers::metaObjectData;
-	using QtMocHelpers::setProperty;
+using QtMocHelpers::EnumData;
+using QtMocHelpers::indexOfMethod;
+using QtMocHelpers::metaObjectData;
+using QtMocHelpers::MethodData;
+using QtMocHelpers::PropertyData;
+using QtMocHelpers::setProperty;
+using QtMocHelpers::SignalData;
+using QtMocHelpers::SlotData;
+using QtMocHelpers::StringRefStorage;
+using QtMocHelpers::UintData;
+}
+
+export namespace Qt
+{
+using ::Qt::Uninitialized;
 }

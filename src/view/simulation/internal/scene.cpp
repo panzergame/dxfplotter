@@ -1,11 +1,11 @@
 module;
 
-#include <QWidget>
-#include <Qt3DCore/QEntity>
 #include <memory>
 
 export module view.simulation.internal.scene;
 
+import qt.widgets;
+import qt.q3d;
 import view.simulation.internal.tool;
 import view.simulation.internal.toolpath;
 import model.simulation;

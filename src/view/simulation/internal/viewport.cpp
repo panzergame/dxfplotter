@@ -1,14 +1,9 @@
 module;
 
-#include <Qt3DExtras/Qt3DWindow>
-#include <Qt3DExtras/QOrbitCameraController>
-#include <Qt3DExtras/QForwardRenderer>
-#include <Qt3DRender/QCamera>
-#include <QWidget>
-#include <QMouseEvent>
-#include <QWheelEvent>
-
 export module view.simulation.internal.viewport;
+
+import qt.widgets;
+import qt.q3d;
 import view.simulation.internal.scene;
 
 export namespace view::simulation::internal

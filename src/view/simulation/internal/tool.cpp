@@ -1,12 +1,9 @@
 module;
 
-#include <Qt3DCore/QEntity>
-#include <Qt3DCore/QTransform>
-#include <Qt3DExtras/QGoochMaterial>
-#include <Qt3DExtras/QCylinderMesh>
-
 export module view.simulation.internal.tool;
 
+import qt.q3d;
+import qt.core;
 import model.simulation;
 
 export namespace view::simulation::internal

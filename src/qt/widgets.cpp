@@ -72,8 +72,7 @@ module;
 export module qt.widgets;
 export import qt.core;
 
-export
-{
+export {
 	using ::QAbstractButton;
 	using ::QAbstractGraphicsShapeItem;
 	using ::QAbstractItemModel;
@@ -93,6 +92,7 @@ export
 	using ::QDialog;
 	using ::QDialogButtonBox;
 	using ::QDoubleSpinBox;
+	using ::QEvent;
 	using ::QFileDialog;
 	using ::QFormLayout;
 	using ::QFrame;
@@ -156,43 +156,43 @@ export
 
 export namespace Qt
 {
-	using enum Qt::AlignmentFlag;
-	using enum Qt::AspectRatioMode;
-	using enum Qt::GlobalColor;
-	using enum Qt::ItemDataRole;
-	using enum Qt::ItemFlag;
-	using enum Qt::ItemSelectionOperation;
-	using enum Qt::Key;
-	using enum Qt::KeyboardModifier;
-	using enum Qt::LayoutDirection;
-	using enum Qt::MouseButton;
-	using enum Qt::Orientation;
-	using enum Qt::PenCapStyle;
-	using enum Qt::PenJoinStyle;
-	using enum Qt::PenStyle;
-	using enum Qt::ScrollBarPolicy;
-	using enum Qt::ToolBarArea;
-	using Qt::Alignment;
-	using Qt::AlignmentFlag;
-	using Qt::AspectRatioMode;
-	using Qt::GlobalColor;
-	using Qt::ItemDataRole;
-	using Qt::ItemFlag;
-	using Qt::ItemFlags;
-	using Qt::ItemSelectionOperation;
-	using Qt::Key;
-	using Qt::KeyboardModifier;
-	using Qt::KeyboardModifiers;
-	using Qt::LayoutDirection;
-	using Qt::MouseButton;
-	using Qt::MouseButtons;
-	using Qt::Orientation;
-	using Qt::PenCapStyle;
-	using Qt::PenJoinStyle;
-	using Qt::PenStyle;
-	using Qt::ScrollBarPolicy;
-	using Qt::ToolBarArea;
-	// Q_DECLARE_OPERATORS_FOR_FLAGS inside namespace Qt, only reached by ADL once exported.
-	using Qt::operator|;
-	using Qt::operator&;
+using enum Qt::AlignmentFlag;
+using enum Qt::AspectRatioMode;
+using enum Qt::GlobalColor;
+using enum Qt::ItemDataRole;
+using enum Qt::ItemFlag;
+using enum Qt::ItemSelectionOperation;
+using enum Qt::Key;
+using enum Qt::KeyboardModifier;
+using enum Qt::LayoutDirection;
+using enum Qt::MouseButton;
+using enum Qt::Orientation;
+using enum Qt::PenCapStyle;
+using enum Qt::PenJoinStyle;
+using enum Qt::PenStyle;
+using enum Qt::ScrollBarPolicy;
+using enum Qt::ToolBarArea;
+using Qt::Alignment;
+using Qt::AlignmentFlag;
+using Qt::AspectRatioMode;
+using Qt::GlobalColor;
+using Qt::ItemDataRole;
+using Qt::ItemFlag;
+using Qt::ItemFlags;
+using Qt::ItemSelectionOperation;
+using Qt::Key;
+using Qt::KeyboardModifier;
+using Qt::KeyboardModifiers;
+using Qt::LayoutDirection;
+using Qt::MouseButton;
+using Qt::MouseButtons;
+using Qt::Orientation;
+using Qt::PenCapStyle;
+using Qt::PenJoinStyle;
+using Qt::PenStyle;
+using Qt::ScrollBarPolicy;
+using Qt::ToolBarArea;
+// Q_DECLARE_OPERATORS_FOR_FLAGS inside namespace Qt, only reached by ADL once exported.
+using Qt::operator|;
+using Qt::operator&;
 }
