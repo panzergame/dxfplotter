@@ -57,11 +57,11 @@ RUN aqt install-qt -O /opt/qt linux desktop ${QT_VERSION} linux_gcc_64 \
 RUN aqt install-qt -O /opt/qt windows desktop ${QT_VERSION} win64_llvm_mingw \
     --archives qtbase qtsvg
 
-COPY ubuntu/patches.patch .
+COPY qt-patches.patch .
 # Windows headers are CRLF, which patch refuses to match against an LF patch
 RUN sed -i 's/\r$//' "/opt/qt/${QT_VERSION}/llvm-mingw_64/include/QtCore/qtmetamacros.h" && \
-    patch -p0 -d "/opt/qt/${QT_VERSION}/gcc_64/include" < patches.patch && \
-    patch -p0 -d "/opt/qt/${QT_VERSION}/llvm-mingw_64/include" < patches.patch
+    patch -p0 -d "/opt/qt/${QT_VERSION}/gcc_64/include" < qt-patches.patch && \
+    patch -p0 -d "/opt/qt/${QT_VERSION}/llvm-mingw_64/include" < qt-patches.patch
 
 ENV QT_HOST_PATH="/opt/qt/${QT_VERSION}/gcc_64"
 

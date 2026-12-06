@@ -39,8 +39,8 @@ RUN aqt install-qt -O /opt/qt linux desktop ${QT_VERSION} \
     --archives icu qtbase qtdeclarative qtsvg qttools \
     --modules qt3d qtshadertools
 
-COPY patches.patch .
-RUN patch -p0 -d "/opt/qt/${QT_VERSION}/gcc_64/include" < patches.patch
+COPY qt-patches.patch .
+RUN patch -p0 -d "/opt/qt/${QT_VERSION}/gcc_64/include" < qt-patches.patch
 
 ENV QTDIR="/opt/qt/${QT_VERSION}/gcc_64"
 ENV PATH="${QTDIR}/bin:$PATH"
