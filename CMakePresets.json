@@ -43,12 +43,11 @@
             }
         },
         {
-            "name": "ci-mingw",
+            "name": "ci-build-mingw",
             "inherits": "common",
-            "binaryDir": "build-mingw",
             "toolchainFile": "${sourceDir}/cmake/toolchain-llvm-mingw.cmake",
             "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_BUILD_TYPE": "Debug",
                 "CMAKE_PREFIX_PATH": "/opt/qt/6.12.0/llvm-mingw_64;/opt/ortools",
                 "CMAKE_FIND_ROOT_PATH": "/opt/qt/6.12.0/llvm-mingw_64;/opt/ortools",
                 "QT_HOST_PATH": "/opt/qt/6.12.0/gcc_64",
