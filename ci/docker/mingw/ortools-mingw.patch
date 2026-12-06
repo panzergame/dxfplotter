@@ -1,0 +1,55 @@
+diff --git a/cmake/host.cmake b/cmake/host.cmake
+index f95949c..d71541b 100644
+--- a/cmake/host.cmake
++++ b/cmake/host.cmake
+@@ -34,7 +34,7 @@ configure_file(
+   @ONLY)
+ 
+ add_custom_command(
+-  OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/host_tools
++  OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/host_tools/bin/protoc
+   COMMAND ${CMAKE_COMMAND} -E remove_directory build
+   COMMAND ${CMAKE_COMMAND} -S. -Bbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_RUNTIME_OUTPUT_DIRECTORY:PATH=${CMAKE_CURRENT_BINARY_DIR}/host_tools/bin
+   COMMAND ${CMAKE_COMMAND} --build build --config Release -v
+@@ -42,7 +42,7 @@ add_custom_command(
+ )
+ 
+ add_custom_target(host_tools
+-  DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/host_tools
++  DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/host_tools/bin/protoc
+   WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
+ 
+ add_executable(host_protoc IMPORTED GLOBAL)
+diff --git a/ortools/base/mathutil.cc b/ortools/base/mathutil.cc
+index cc82894..146375d 100644
+--- a/ortools/base/mathutil.cc
++++ b/ortools/base/mathutil.cc
+@@ -11,11 +11,12 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-#include "absl/log/check.h"
+-#if defined(_MSC_VER)
++#if defined(_WIN32)
+ #define _USE_MATH_DEFINES
+-#include <cmath>
+ #endif
++#include <cmath>
++
++#include "absl/log/check.h"
+ 
+ #include "ortools/base/mathutil.h"
+ 
+diff --git a/ortools/util/fp_utils.h b/ortools/util/fp_utils.h
+index 5e2676c..6d6f23a 100644
+--- a/ortools/util/fp_utils.h
++++ b/ortools/util/fp_utils.h
+@@ -84,7 +84,7 @@ class ScopedFloatingPointEnv {
+ #if defined(_MSC_VER)
+     // _controlfp(static_cast<unsigned int>(excepts), _MCW_EM);
+ #elif (defined(__GNUC__) || defined(__llvm__)) && defined(__x86_64__) && \
+-    !defined(__ANDROID__)
++    !defined(__ANDROID__) && !defined(_WIN32)
+     CHECK_EQ(0, fegetenv(&fenv_));
+     excepts &= FE_ALL_EXCEPT;
+ #if defined(__APPLE__)

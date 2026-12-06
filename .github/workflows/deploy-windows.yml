@@ -1,12 +1,13 @@
 on:
   workflow_dispatch:
   push:
-    # Sequence of patterns matched against refs/tags
-    tags:
-     - 'v*' # Push events to matching v*, i.e. v1.0, v20.15.10
+    branches:
+      - 'release/v*'
       
 env:
-  Qt_ROOT: ../Qt/6.8.2/msvc2022_64/
+  QT_VERSION: 6.12.0
+  Qt_ROOT: ../Qt/6.12.0/msvc2022_64/
+  ORTOOLS_ROOT: ../or-tools_x64_VisualStudio2022_cpp_v9.10.4067
 
 jobs:
   build:
@@ -17,13 +18,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ../Qt
-          key: ${{ runner.os }}-QtCache      
+          key: ${{ runner.os }}-QtCache-${{ env.QT_VERSION }}
       - name: Install python packages
         shell: bash
-        run: python -m pip install jinja2 aqtinstall
+        run: py -m pip install jinja2 aqtinstall
       - name: Install Qt
         shell: bash
-        run: aqt install-qt -O ../Qt windows desktop 6.8.2 win64_msvc2022_64 -m qt3d qtshadertools
+        run: py -m aqt install-qt -O ../Qt windows desktop ${QT_VERSION} win64_msvc2022_64 -m qt3d qtshadertools
       - name: Install zip
         shell: bash
         run: choco install -y zip
@@ -37,17 +38,18 @@ jobs:
         with:
           submodules: true
           fetch-depth: 0
-      - name: CMake
+      - name: Build and deploy
         shell: bash
-        run: |
-          cmake -B build -DBUILD_TESTING=OFF -DWITH_ORTOOLS=ON -DQt6_DIR=${Qt_ROOT}/lib/cmake/Qt6 -DCMAKE_PREFIX_PATH=../or-tools_x64_VisualStudio2022_cpp_v9.10.4067
-      - name: Build
-        run: cmake --build build --config Release
-      - name: Deploy Qt
+        run: ci/buildwindows.sh
+      - name: Compute tag
+        id: tag
         shell: bash
-        run: PATH=$PATH:${Qt_ROOT}/bin ci/deploywindows.sh
+        run: echo "name=${GITHUB_REF_NAME##*/}" >> "$GITHUB_OUTPUT"
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
           files: "dxfplotter*.zip"
+          tag_name: ${{ steps.tag.outputs.name }}
+          # Without this, a missing tag is created on the default branch instead of the built commit
+          target_commitish: ${{ github.sha }}
 

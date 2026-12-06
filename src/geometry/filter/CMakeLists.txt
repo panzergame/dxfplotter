@@ -2,11 +2,7 @@ set(SRC
 	assembler.cpp
 	cleaner.cpp
 	removeexactduplicate.cpp
-
-	assembler.h
-	cleaner.h
-	removeexactduplicate.h
 )
 
-add_library(geometry-filter ${SRC})
-add_coverage(geometry-filter)
+add_module_library(geometry-filter ${SRC})
+target_link_libraries(geometry-filter PUBLIC qt-core geometry)

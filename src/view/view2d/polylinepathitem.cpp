@@ -1,89 +1,108 @@
-#include <polylinepathitem.h>
-#include <bulgepainter.h>
+module;
 
-#include <QPainter>
+#include <qt/mocmacros.h>
 
-#include <QDebug> // TODO
 
-namespace view::view2d
+export module view.view2d.polylinepathitem;
+import qt.widgets;
+
+import view.view2d.basicpathitem;
+import view.view2d.bulgepainter;
+import view.view2d.toolpathitem;
+import geometry.polyline;
+import model.toolpath;
+import model.path;
+
+export namespace view::view2d
 {
 
-QPainterPath PolylinePathItem::paintPath() const
+/** @brief Graphics path item meant to display polylines with length.
+ */
+class PolylinePathItem : public BasicPathItem
 {
-	const geometry::Polyline &polyline = path().basePolyline();
+	Q_OBJECT;
 
-	QPainterPath painter(polyline.start().toPointF());
+private:
+	QPainterPath m_paintPath;
+	QPainterPath m_shapePath;
 
-	BulgePainter functor(painter);
-	polyline.forEachBulge(functor);
+	std::unique_ptr<ToolPathItem> m_toolPath;
 
-	return painter;
-}
+	QPainterPath paintPath() const
+	{
+		const geometry::Polyline& polyline = path().basePolyline();
 
-QPainterPath PolylinePathItem::shapePath(const QPainterPath& basePath)
-{
-	QPainterPathStroker stroker;
-	stroker.setWidth(0.05f); // TODO const or config
-	stroker.setCapStyle(Qt::RoundCap);
-	stroker.setJoinStyle(Qt::RoundJoin);
+		QPainterPath painter(polyline.start().toPointF());
 
-	return stroker.createStroke(basePath);
-}
+		BulgePainter functor(painter);
+		polyline.forEachBulge(functor);
 
-void PolylinePathItem::setupPaths()
-{
-	m_paintPath = paintPath();
-	setPath(m_paintPath);
-	m_shapePath = shapePath(m_paintPath);
-}
-
-void PolylinePathItem::updateOffsetedPath()
-{
-	model::OffsettedPath *offsettedPath = path().offsettedPath();
-	if (offsettedPath) {
-		m_offsettedPath = std::make_unique<OffsettedPolylinePathItem>(*offsettedPath);
-		// Link our offsetted path item for drawing
-		m_offsettedPath->setParentItem(this); // TODO use QGraphicsItemGroup
+		return painter;
 	}
-	else {
-		m_offsettedPath.reset();
+
+	static QPainterPath shapePath(const QPainterPath& basePath)
+	{
+		QPainterPathStroker stroker;
+		stroker.setWidth(0.05f); // TODO const or config
+		stroker.setCapStyle(Qt::RoundCap);
+		stroker.setJoinStyle(Qt::RoundJoin);
+
+		return stroker.createStroke(basePath);
 	}
-}
 
-void PolylinePathItem::setSelected(bool selected)
-{
-	BasicPathItem::setSelected(selected);
-
-	if (m_offsettedPath) {
-		m_offsettedPath->setSelected(selected);
+	void setupPaths()
+	{
+		m_paintPath = paintPath();
+		setPath(m_paintPath);
+		m_shapePath = shapePath(m_paintPath);
 	}
+
+	void updateToolPath()
+	{
+		model::ToolPath* toolPath = path().toolPath();
+		if (toolPath) {
+			m_toolPath = std::make_unique<ToolPathItem>(*toolPath);
+			// Link our offsetted path item for drawing
+			m_toolPath->setParentItem(this); // TODO use QGraphicsItemGroup
+		} else {
+			m_toolPath.reset();
+		}
+	}
+
+	// Change selected state and propagate to sub paths (e.g offsetted path).
+	void setSelected(bool selected) override
+	{
+		BasicPathItem::setSelected(selected);
+
+		if (m_toolPath) {
+			m_toolPath->setSelected(selected);
+		}
+	}
+
+public:
+	explicit PolylinePathItem(model::Path& path)
+		: BasicPathItem(path)
+	{
+		setupPaths();
+
+		updateToolPath();
+
+		connect(&path, &model::Path::toolPathChanged, this, &PolylinePathItem::updateToolPath);
+	}
+
+	void paint(QPainter* painter, const QStyleOptionGraphicsItem* option, QWidget* widget) override
+	{
+		BasicPathItem::paint(painter, option, widget);
+
+		painter->drawPath(m_paintPath);
+	}
+
+	QPainterPath shape() const override { return m_shapePath; }
+
+protected:
+	void basePolylineTransformed() override { setupPaths(); }
+};
+
 }
 
-PolylinePathItem::PolylinePathItem(model::Path &path)
-	:BasicPathItem(path)
-{
-	setupPaths();
-
-	updateOffsetedPath();
-
-	connect(&path, &model::Path::offsettedPathChanged, this, &PolylinePathItem::updateOffsetedPath);
-}
-
-void PolylinePathItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget)
-{
-    BasicPathItem::paint(painter, option, widget);
-
-	painter->drawPath(m_paintPath);
-}
-
-QPainterPath PolylinePathItem::shape() const
-{
-	return m_shapePath;
-}
-
-void PolylinePathItem::basePolylineTransformed()
-{
-	setupPaths();
-}
-
-}
+#include "polylinepathitem.moc"

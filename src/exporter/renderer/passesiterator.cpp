@@ -1,40 +1,47 @@
-#include <passesiterator.h>
+export module exporter.renderer.passesiterator;
+import qt.core;
 
-bool PassesIterator::needPolylineInverse() const
-{
-	return (!m_closed || m_cuttingBackward);
-}
+import geometry.polyline;
+import geometry.utils;
 
-const geometry::Polyline &PassesIterator::polylineForward() const
+// Return next polyline to convert
+export class PassesIterator
 {
-	return m_cuttingBackward ? m_polylineInverse : m_polyline;
-}
+private:
+	bool m_odd = true;
+	const bool m_alternate;
+	const bool m_cuttingBackward;
+	const geometry::Polyline& m_polyline;
+	const geometry::Polyline m_polylineInverse;
 
-const geometry::Polyline &PassesIterator::polylineBackward() const
-{
-	return m_cuttingBackward ? m_polyline : m_polylineInverse;
-}
+	const geometry::Polyline& polylineForward() const { return m_cuttingBackward ? m_polylineInverse : m_polyline; }
 
-PassesIterator::PassesIterator(const geometry::Polyline &polyline, geometry::CuttingDirection direction)
-	:m_closed(polyline.isClosed()),
-	m_cuttingBackward(direction == geometry::CuttingDirection::BACKWARD),
-	m_polyline(polyline),
-	m_polylineInverse(needPolylineInverse() ? m_polyline.inverse() : geometry::Polyline())
-{
-}
+	const geometry::Polyline& polylineBackward() const { return m_cuttingBackward ? m_polyline : m_polylineInverse; }
 
-const geometry::Polyline &PassesIterator::operator*() const
-{
-	if (m_closed || m_odd) {
-		return polylineForward();
+public:
+	/** alternate: every other pass travels backward so an open polyline is cut back and forth from where the previous
+	 * pass ended. A closed polyline ends where it starts and never alternates.
+	 */
+	explicit PassesIterator(const geometry::Polyline& polyline, geometry::CuttingDirection direction, bool alternate)
+		: m_alternate(alternate && !polyline.isClosed())
+		, m_cuttingBackward(direction == geometry::CuttingDirection::BACKWARD)
+		, m_polyline(polyline)
+		, m_polylineInverse((m_alternate || m_cuttingBackward) ? polyline.inverse() : geometry::Polyline())
+	{
 	}
-	return polylineBackward();
-}
 
-PassesIterator &PassesIterator::operator++()
-{
-	m_odd = !m_odd;
+	const geometry::Polyline& operator*() const
+	{
+		if (!m_alternate || m_odd) {
+			return polylineForward();
+		}
+		return polylineBackward();
+	}
 
-	return *this;
-}
+	PassesIterator& operator++()
+	{
+		m_odd = !m_odd;
 
+		return *this;
+	}
+};
