@@ -5,13 +5,22 @@ on:
       - "**"
 
 jobs:
+  docker:
+    uses: ./.github/workflows/docker.yml
+    with:
+      image: ubuntu
+    permissions:
+      contents: read
+      packages: write
+
   build:
+    needs: docker
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/${{ github.repository }}/ubuntu:develop
+      image: ${{ needs.docker.outputs.image }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           submodules: true
       - name: Build

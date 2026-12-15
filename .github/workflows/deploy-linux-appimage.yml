@@ -1,26 +1,33 @@
 on:
   workflow_dispatch:
   push:
-    # Sequence of patterns matched against refs/tags
     branches:
-      - 'release/v*' # Push events to matching v*, i.e. v1.0, v20.15.10
+      - 'release/v*'
 
 jobs:
+  docker:
+    uses: ./.github/workflows/docker.yml
+    with:
+      image: ubuntu
+    permissions:
+      contents: read
+      packages: write
+
   deploy:
+    needs: docker
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     container:
-      image: ghcr.io/${{ github.repository }}/ubuntu
+      image: ${{ needs.docker.outputs.image }}
       options: --cap-add SYS_ADMIN --device /dev/fuse --security-opt apparmor:unconfined
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           submodules: true
-          fetch-depth: 0
       - name: Build and test
         run: ci/buildappimage.sh
-        env:
-          LD_LIBRARY_PATH: /opt/lib
       - name: Compute tag
         id: tag
         run: echo "name=${GITHUB_REF_NAME##*/}" >> "$GITHUB_OUTPUT"
