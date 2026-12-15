@@ -29,7 +29,7 @@ ENV PATH="${LLVM_MINGW}/bin:$PATH"
 # No prebuilt llvm-mingw release exists. Every solver but CP-SAT is disabled, although the
 # library still bundles routing and the other cores. g++ builds the host protoc.
 ARG ORTOOLS_VERSION=v9.15
-COPY mingw/ortools-mingw.patch mingw/static-deps.cmake ./
+COPY ortools-mingw.patch static-deps.cmake ./
 RUN apt install -y g++ && \
     git clone --depth 1 -b ${ORTOOLS_VERSION} https://github.com/google/or-tools.git /tmp/or-tools && \
     git -C /tmp/or-tools apply /ortools-mingw.patch && \
@@ -58,7 +58,7 @@ RUN aqt install-qt -O /opt/qt linux desktop ${QT_VERSION} linux_gcc_64 \
 RUN aqt install-qt -O /opt/qt windows desktop ${QT_VERSION} win64_llvm_mingw \
     --archives qtbase qtsvg
 
-COPY ubuntu/patches.patch .
+COPY patches.patch .
 # Windows headers are CRLF, which patch refuses to match against an LF patch
 RUN sed -i 's/\r$//' "/opt/qt/${QT_VERSION}/llvm-mingw_64/include/QtCore/qtmetamacros.h" && \
     patch -p0 -d "/opt/qt/${QT_VERSION}/gcc_64/include" < patches.patch && \
