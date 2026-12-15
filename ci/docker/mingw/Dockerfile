@@ -29,7 +29,7 @@ ENV PATH="${LLVM_MINGW}/bin:$PATH"
 # No prebuilt llvm-mingw release exists. Every solver but CP-SAT is disabled, although the
 # library still bundles routing and the other cores. g++ builds the host protoc.
 ARG ORTOOLS_VERSION=v9.15
-COPY mingw/ortools-mingw.patch .
+COPY mingw/ortools-mingw.patch mingw/static-deps.cmake ./
 RUN apt install -y g++ && \
     git clone --depth 1 -b ${ORTOOLS_VERSION} https://github.com/google/or-tools.git /tmp/or-tools && \
     git -C /tmp/or-tools apply /ortools-mingw.patch && \
@@ -38,6 +38,7 @@ RUN apt install -y g++ && \
         -DCMAKE_C_COMPILER=x86_64-w64-mingw32-clang -DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-clang++ \
         -DCMAKE_RC_COMPILER=x86_64-w64-mingw32-windres \
         -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/ortools -DBUILD_SHARED_LIBS=OFF \
+        -DCMAKE_PROJECT_INCLUDE=/static-deps.cmake \
         -DBUILD_DEPS=ON -DBUILD_CXX=ON \
         -DBUILD_SAMPLES=OFF -DBUILD_EXAMPLES=OFF -DBUILD_TESTING=OFF \
         -DBUILD_FLATZINC=OFF -DBUILD_MATH_OPT=OFF \
