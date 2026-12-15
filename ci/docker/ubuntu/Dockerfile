@@ -49,4 +49,5 @@ ENV LD_LIBRARY_PATH="${QTDIR}/lib:/opt/lib"
 RUN wget -O - https://github.com/google/or-tools/releases/download/v9.10/or-tools_amd64_ubuntu-24.04_cpp_v9.10.4067.tar.gz | \
     tar -C /opt --strip-components=1 -xz
 
-RUN git config --global --add safe.directory '*'
+# GitHub runs container jobs with another HOME, where a global configuration is not read
+RUN git config --system --add safe.directory '*'

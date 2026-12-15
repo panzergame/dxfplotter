@@ -9,8 +9,6 @@ REPO_ROOT=$(readlink -f $(dirname $(dirname $0)))
 # the preset resolves its binary directory relative to the repo root
 cd "$REPO_ROOT"
 
-git config --global --add safe.directory $REPO_ROOT
-
 # generate release name
 COMMIT=$(git rev-parse --short HEAD)
 BRANCH=$(git rev-parse --abbrev-ref HEAD)

@@ -72,4 +72,5 @@ RUN ALLOCATE_H=${LLVM_MINGW}/x86_64-w64-mingw32/include/c++/v1/__new/allocate.h 
     grep -q '__builtin_operator_new(' $ALLOCATE_H && \
     sed -i 's/__builtin_operator_new(/::operator new(/g; s/__builtin_operator_delete(/::operator delete(/g' $ALLOCATE_H
 
-RUN git config --global --add safe.directory '*'
+# GitHub runs container jobs with another HOME, where a global configuration is not read
+RUN git config --system --add safe.directory '*'
