@@ -11,8 +11,6 @@ RUN wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/nul
 RUN echo 'deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ noble main' | \
     tee /etc/apt/sources.list.d/kitware.list >/dev/null
 
-    
-
 RUN apt update && apt install -y libglib2.0-bin libdbus-1-3 libgtk-3-0 \
     libxcb* libxkbcommon* \
     freeglut3-dev \
@@ -30,23 +28,25 @@ RUN wget -O - https://apt.llvm.org/llvm-snapshot.gpg.key | \
 RUN echo 'deb [signed-by=/usr/share/keyrings/llvm-archive-keyring.gpg] https://apt.llvm.org/noble/ llvm-toolchain-noble-20 main' | \
     tee /etc/apt/sources.list.d/llvm.list >/dev/null
 
-RUN apt update && apt install -y clang-20 llvm-20
+# Recommended packages are skipped as they pull the whole LLVM development files
+RUN apt update && apt install -y --no-install-recommends clang-20 clang-tools-20 libclang-rt-20-dev llvm-20
 
-RUN apt update && apt install -y wget unzip git patch python3-jinja2 python3-pip
+RUN apt update && apt install -y git patch python3-jinja2 python3-pip
 RUN pip install aqtinstall cpp-coveralls --break-system-packages
 
 RUN aqt install-qt -O /opt/qt linux desktop ${QT_VERSION} \
     --archives icu qtbase qtdeclarative qtsvg qttools \
-    --modules qt3d qtshadertools
+    --modules qt3d qtshadertools && \
+    rm /opt/qt/${QT_VERSION}/gcc_64/lib/libQt6Qml*.a /opt/qt/${QT_VERSION}/gcc_64/lib/libQt6Quick*.a
 
 COPY patches.patch .
 RUN patch -p0 -d "/opt/qt/${QT_VERSION}/gcc_64/include" < patches.patch
 
 ENV QTDIR="/opt/qt/${QT_VERSION}/gcc_64"
 ENV PATH="${QTDIR}/bin:$PATH"
-ENV LD_LIBRARY_PATH="${QTDIR}/lib:$LD_LIBRARY_PATH"
+ENV LD_LIBRARY_PATH="${QTDIR}/lib:/opt/lib"
 
-RUN wget https://github.com/google/or-tools/releases/download/v9.10/or-tools_amd64_ubuntu-24.04_cpp_v9.10.4067.tar.gz
-RUN tar -C /opt --strip-components=1 -xvf or-tools_amd64_ubuntu-24.04_cpp_v9.10.4067.tar.gz
+RUN wget -O - https://github.com/google/or-tools/releases/download/v9.10/or-tools_amd64_ubuntu-24.04_cpp_v9.10.4067.tar.gz | \
+    tar -C /opt --strip-components=1 -xz
 
 RUN git config --global --add safe.directory '*'
