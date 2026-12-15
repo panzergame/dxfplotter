@@ -1,0 +1,24 @@
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/${{ github.repository }}/mingw
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Build and package
+        run: ci/buildmingw.sh
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: dxfplotter-windows
+          # The zip is uploaded unpacked, upload-artifact zips it again
+          path: dxfplotter-*-x86_64-windows/
