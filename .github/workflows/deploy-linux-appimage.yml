@@ -28,13 +28,7 @@ jobs:
           submodules: true
       - name: Build and test
         run: ci/buildappimage.sh
-      - name: Compute tag
-        id: tag
-        run: echo "name=${GITHUB_REF_NAME##*/}" >> "$GITHUB_OUTPUT"
       - name: Create Release
-        uses: softprops/action-gh-release@v1
+        uses: ./.github/actions/release
         with:
           files: "dxfplotter*.AppImage"
-          tag_name: ${{ steps.tag.outputs.name }}
-          # Without this, a missing tag is created on the default branch instead of the built commit
-          target_commitish: ${{ github.sha }}
