@@ -61,10 +61,8 @@ RUN aqt install-qt -O /opt/qt windows desktop ${QT_VERSION} win64_llvm_mingw \
     --archives qtbase qtsvg
 
 COPY patches.patch .
-# Windows headers are CRLF, which patch refuses to match against an LF patch
-RUN sed -i 's/\r$//' "/opt/qt/${QT_VERSION}/llvm-mingw_64/include/QtCore/qtmetamacros.h" && \
-    patch -p0 -d "/opt/qt/${QT_VERSION}/gcc_64/include" < patches.patch && \
-    patch -p0 -d "/opt/qt/${QT_VERSION}/llvm-mingw_64/include" < patches.patch
+# The patch is CRLF like the Windows headers. Host headers are not patched, only host tools are used.
+RUN patch -p0 -d "/opt/qt/${QT_VERSION}/llvm-mingw_64/include" < patches.patch
 
 # clang crashes generating code for __builtin_operator_new in a module unit whose global module
 # fragment never declared the global operator new, which libc++ allocations hit everywhere.

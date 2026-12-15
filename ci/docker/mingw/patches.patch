@@ -8,4 +8,4 @@
 +    template <typename> constexpr auto qt_create_metaobjectdata(); \
      QT_ANNOTATE_CLASS(qt_qnamespace, "") \
      /*end*/
-
+ 

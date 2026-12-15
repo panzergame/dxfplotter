@@ -16,7 +16,7 @@ ctest --test-dir build                                   # all tests
 
 - Requires CMake ≥ 4.0, C++23, Python 3 + jinja2 (config code generation).
 - Options: `WITH_ORTOOLS` (path order optimization with CP-SAT; the Ubuntu image ships the prebuilt or-tools release in `/opt`, the MinGW image builds it from source into `/opt/ortools` with `ci/docker/mingw/ortools-mingw.patch`), `WITH_SIMULATION` (Qt3D view, ON by default, disabled in the Windows CI build), `CODE_COVERAGE`.
-- CI presets live in `CMakePresets.json` (`ci-build-test-coverage`, `ci-deploy`, `ci-mingw`); CI scripts in `ci/`, Docker images in `ci/docker/ubuntu/Dockerfile` and `ci/docker/mingw/Dockerfile` (build context is the image's own directory; `patches.patch` is duplicated in both, keep them in sync).
+- CI presets live in `CMakePresets.json` (`ci-build-test-coverage`, `ci-deploy`, `ci-mingw`); CI scripts in `ci/`, Docker images in `ci/docker/ubuntu/Dockerfile` and `ci/docker/mingw/Dockerfile` (build context is the image's own directory; both have the same `patches.patch`, with CRLF line endings for mingw, keep them in sync).
 - Tests are GoogleTest (fetched via FetchContent) in a single `dxfplotter-test` executable; each test source must be listed in `test/CMakeLists.txt`.
 - Formatting: `.clang-format` (WebKit-based, tabs).
 
