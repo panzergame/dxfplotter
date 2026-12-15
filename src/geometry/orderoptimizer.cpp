@@ -1,46 +1,84 @@
-#include <orderoptimizer.h>
+module;
 
-#include <QDebug> // TODO
+#include <optional>
+#include <vector>
+#include "ortools/sat/cp_model.h"
+
+module geometry.orderoptimizer;
+
+import common.aggregable;
+
+namespace ortools = operations_research::sat;
 
 namespace geometry
 {
 
-int OrderOptimizer::nodeDistance(const Node& n1, const Node& n2)
+namespace
 {
-	return (n1.position - n2.position).lengthSquared() * 1e4; // TODO mutiplier
-}
 
-static int homeNodeId(int nbNodes)
+using Node = OrderOptimizer::Node;
+using NodesPerGroup = OrderOptimizer::NodesPerGroup;
+
+int homeNodeId(int nbNodes)
 {
 	return nbNodes;
 }
 
-OrderOptimizer::ModelBuilder::ModelBuilder(int nbNodes)
-	:circuit(builder.AddCircuitConstraint()),
-	arcsByNodes(nbNodes + 1),
-	nbNodes(nbNodes)
+int nodeDistance(const Node& n1, const Node& n2)
 {
+	return (n1.position - n2.position).lengthSquared() * 1e4; // TODO mutiplier
 }
 
-void OrderOptimizer::ModelBuilder::addArc(const Node& n1, const Node& n2)
+struct ArcTo : common::Aggregable<ArcTo>
 {
-	ortools::BoolVar literal = builder.NewBoolVar();
-	circuit.AddArc(n1.id, n2.id, literal);
+	int target;
+	ortools::BoolVar literal;
+};
 
-	const int distance = nodeDistance(n1, n2);
-	pathLength += literal * distance;
+using ArcsByNodes = std::vector<ArcTo::List>;
 
-	arcsByNodes[n1.id].push_back({{}, n2.id, literal});
-}
-
-geometry::OrderOptimizer::Model OrderOptimizer::ModelBuilder::build()
+struct Model
 {
-	builder.Minimize(pathLength);
+	ortools::CpModelProto proto;
+	ArcsByNodes arcsByNodes;
+	int nbNodes;
+};
 
-	return {builder.Build(), arcsByNodes, nbNodes};
-}
+struct ModelBuilder
+{
+	ortools::CpModelBuilder builder;
+	ortools::CircuitConstraint circuit;
+	ArcsByNodes arcsByNodes;
+	ortools::LinearExpr pathLength;
+	int nbNodes;
 
-OrderOptimizer::Model OrderOptimizer::buildModel(const NodesPerGroup& nodesPerGroup, int nbNodes) const
+	explicit ModelBuilder(int nbNodes)
+		: circuit(builder.AddCircuitConstraint())
+		, arcsByNodes(nbNodes + 1)
+		, nbNodes(nbNodes)
+	{
+	}
+
+	void addArc(const Node& n1, const Node& n2)
+	{
+		ortools::BoolVar literal = builder.NewBoolVar();
+		circuit.AddArc(n1.id, n2.id, literal);
+
+		const int distance = nodeDistance(n1, n2);
+		pathLength += literal * distance;
+
+		arcsByNodes[n1.id].push_back({ {}, n2.id, literal });
+	}
+
+	Model build()
+	{
+		builder.Minimize(pathLength);
+
+		return { builder.Build(), arcsByNodes, nbNodes };
+	}
+};
+
+Model buildModel(const NodesPerGroup& nodesPerGroup, int nbNodes)
 {
 	ModelBuilder modelBuilder(nbNodes);
 
@@ -62,8 +100,8 @@ OrderOptimizer::Model OrderOptimizer::buildModel(const NodesPerGroup& nodesPerGr
 
 	// Group inter connections with group of id + 1
 	for (int groupId = 0; groupId < lastGroupId; ++groupId) {
-		const Node::List &curNodes = nodesPerGroup[groupId];
-		const Node::List &nextNodes = nodesPerGroup[groupId + 1];
+		const Node::List& curNodes = nodesPerGroup[groupId];
+		const Node::List& nextNodes = nodesPerGroup[groupId + 1];
 
 		for (const Node& n1 : curNodes) {
 			for (const Node& n2 : nextNodes) {
@@ -72,16 +110,16 @@ OrderOptimizer::Model OrderOptimizer::buildModel(const NodesPerGroup& nodesPerGr
 		}
 	}
 
-	const Node home{{}, homeNodeId(nbNodes), {0.0f, 0.0f}};
+	const Node home { {}, homeNodeId(nbNodes), { 0.0f, 0.0f } };
 
 	// Home to first group nodes
-	const Node::List &firstGroupsNodes = nodesPerGroup.front();
+	const Node::List& firstGroupsNodes = nodesPerGroup.front();
 	for (const Node& node : firstGroupsNodes) {
 		modelBuilder.addArc(home, node);
 	}
 
 	// Last group nodes to home
-	const Node::List &lastGroupsNodes = nodesPerGroup.back();
+	const Node::List& lastGroupsNodes = nodesPerGroup.back();
 	for (const Node& node : lastGroupsNodes) {
 		modelBuilder.addArc(node, home);
 	}
@@ -89,12 +127,13 @@ OrderOptimizer::Model OrderOptimizer::buildModel(const NodesPerGroup& nodesPerGr
 	return modelBuilder.build();
 }
 
-std::vector<int> OrderOptimizer::solveAndExtractOrder(const Model& model)
+std::optional<std::vector<int>> solveAndExtractOrder(const Model& model)
 {
 	const ortools::CpSolverResponse response = ortools::Solve(model.proto);
 
-	if (response.status() != ortools::CpSolverStatus::OPTIMAL && response.status() != ortools::CpSolverStatus::FEASIBLE) {
-		return {};
+	if (response.status() != ortools::CpSolverStatus::OPTIMAL
+		&& response.status() != ortools::CpSolverStatus::FEASIBLE) {
+		return std::nullopt;
 	}
 
 	std::vector<int> order;
@@ -116,16 +155,11 @@ std::vector<int> OrderOptimizer::solveAndExtractOrder(const Model& model)
 	return order;
 }
 
-OrderOptimizer::OrderOptimizer(const NodesPerGroup& nodesPerGroup, int nbNodes)
-{
-	const Model model = buildModel(nodesPerGroup, nbNodes);
-	m_order = solveAndExtractOrder(model);
 }
 
-const std::vector<int> &OrderOptimizer::order() const
+std::optional<std::vector<int>> OrderOptimizer::optimize(const NodesPerGroup& nodesPerGroup, int nbNodes)
 {
-	return m_order;
+	return solveAndExtractOrder(buildModel(nodesPerGroup, nbNodes));
 }
-
 
 }

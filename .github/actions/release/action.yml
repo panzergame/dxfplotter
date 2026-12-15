@@ -1,0 +1,20 @@
+name: Release
+description: Attach files to the GitHub release named after the release branch
+inputs:
+  files:
+    description: Glob of the files to attach
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Compute tag
+      id: tag
+      shell: bash
+      run: echo "name=${GITHUB_REF_NAME##*/}" >> "$GITHUB_OUTPUT"
+    - name: Create Release
+      uses: softprops/action-gh-release@v2
+      with:
+        files: ${{ inputs.files }}
+        tag_name: ${{ steps.tag.outputs.name }}
+        # Without this, a missing tag is created on the default branch instead of the built commit
+        target_commitish: ${{ github.sha }}

@@ -1,9 +1,6 @@
-#include <model/application.h>
 
-#include <QStandardPaths>
-#include <QDebug>
-#include <QApplication>
-#include <QDir>
+import qt.widgets;
+import model.application;
 
 int main(int argc, char *argv[])
 {

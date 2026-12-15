@@ -1,208 +1,311 @@
-#include <polyline.h>
-#include <utils.h>
-#include <cavcutils.h>
+module;
 
-namespace geometry
+#include <algorithm>
+#include <cmath>
+#include <cassert>
+#include <numeric>
+#include <optional>
+#include <vector>
+
+export module geometry.polyline;
+
+import qt.core;
+import common.aggregable;
+import serializer.access;
+import geometry.bulge;
+import geometry.cavc;
+import geometry.rect;
+import geometry.utils;
+
+export namespace geometry
 {
 
-Polyline::Polyline(const cavc::Polyline<double> &polyline)
+class Polyline : public common::Aggregable<Polyline>
 {
-	m_bulges.resize(polyline.isClosed() ? polyline.size() : polyline.size() - 1);
+	friend serializer::Access<Polyline>;
 
-	polyline.visitSegIndices([&polyline, this](size_t i, size_t j){
-		m_bulges[i] = Bulge(polyline[i], polyline[j]);
-		return true;
-	});
-}
+private:
+	Bulge::List m_bulges;
 
-cavc::Polyline<double> Polyline::toCavc() const
-{
-	cavc::Polyline<double> ccPolyline;
+public:
+	/* cavc interop, consumed by geometry.pocketer. Public rather than a friend declaration:
+	 * befriending Pocketer here would declare it in this module and clash with its definition
+	 * in geometry.pocketer.
+	 */
+	explicit Polyline(const cavc::Polyline<double>& polyline)
+	{
+		m_bulges.resize(polyline.isClosed() ? polyline.size() : polyline.size() - 1);
 
-	// Convert to CAVC polyline
-	forEachBulge([&ccPolyline](const Bulge &bulge) {
-		const QVector2D &start = bulge.start();
-		ccPolyline.addVertex(start.x(), start.y(), bulge.tangent());
-	});
-
-	const bool closed = isClosed();
-	if (!closed) {
-		const QVector2D &endV = end();
-		ccPolyline.addVertex(endV.x(), endV.y(), 0.0f);
+		polyline.visitSegIndices([&polyline, this](size_t i, size_t j) {
+			m_bulges[i] = Bulge(polyline[i], polyline[j]);
+			return true;
+		});
 	}
 
-	ccPolyline.isClosed() = closed;
+	cavc::Polyline<double> toCavc() const
+	{
+		cavc::Polyline<double> ccPolyline;
 
-	return ccPolyline;
-}
+		// Convert to CAVC polyline
+		forEachBulge([&ccPolyline](const Bulge& bulge) {
+			const QVector2D& start = bulge.start();
+			ccPolyline.addVertex(start.x(), start.y(), bulge.tangent());
+		});
 
-cavc::Polyline<double> Polyline::toCavc(Orientation expectedOrientation) const
-{
-	if (orientation() != expectedOrientation) {
-		return inverse().toCavc();
+		const bool closed = isClosed();
+		if (!closed) {
+			const QVector2D& endV = end();
+			ccPolyline.addVertex(endV.x(), endV.y(), 0.0f);
+		}
+
+		ccPolyline.isClosed() = closed;
+
+		return ccPolyline;
 	}
-	return toCavc();
-}
 
-Polyline::Polyline(Bulge::List &&bulges)
-	:m_bulges(bulges)
-{
-	assert(!m_bulges.empty());
-}
+	cavc::Polyline<double> toCavc(Orientation expectedOrientation) const
+	{
+		if (orientation() != expectedOrientation) {
+			return inverse().toCavc();
+		}
+		return toCavc();
+	}
 
-const QVector2D &Polyline::start() const
-{
-	assert(!m_bulges.empty());
+	cavc::Polyline<double> toCavc(bool inverse) const;
 
-	return m_bulges.front().start();
-}
+	explicit Polyline() = default;
+	explicit Polyline(Bulge::List&& bulges)
+		: m_bulges(bulges)
+	{
+		assert(!m_bulges.empty());
+	}
 
-QVector2D &Polyline::start()
-{
-	assert(!m_bulges.empty());
+	const QVector2D& start() const
+	{
+		assert(!m_bulges.empty());
 
-	return m_bulges.front().start();
-}
+		return m_bulges.front().start();
+	}
 
-const QVector2D &Polyline::end() const
-{
-	assert(!m_bulges.empty());
+	QVector2D& start()
+	{
+		assert(!m_bulges.empty());
 
-	return m_bulges.back().end();
-}
+		return m_bulges.front().start();
+	}
 
-QVector2D &Polyline::end()
-{
-	assert(!m_bulges.empty());
+	const QVector2D& end() const
+	{
+		assert(!m_bulges.empty());
 
-	return m_bulges.back().end();
-}
+		return m_bulges.back().end();
+	}
 
-bool Polyline::isClosed() const
-{
-	assert(!m_bulges.empty());
+	QVector2D& end()
+	{
+		assert(!m_bulges.empty());
 
-	return (start() == end());
-}
+		return m_bulges.back().end();
+	}
 
-bool Polyline::isPoint() const
-{
-	assert(!m_bulges.empty());
+	QVector2D startTangent() const
+	{
+		assert(!m_bulges.empty());
 
-	return isClosed() && (m_bulges.size() == 1);
-}
+		return m_bulges.front().startTangent();
+	}
 
-bool Polyline::isLine() const
-{
-	assert(!m_bulges.empty());
+	QVector2D endTangent() const
+	{
+		assert(!m_bulges.empty());
 
-	return (m_bulges.size() == 1) && m_bulges.front().isLine();
-}
+		return m_bulges.back().endTangent();
+	}
 
-float Polyline::length() const
-{
-	assert(!m_bulges.empty());
+	bool isClosed() const
+	{
+		assert(!m_bulges.empty());
 
-	return std::accumulate(m_bulges.begin(), m_bulges.end(), 0.0f,
-		[](float sum, const Bulge &bulge){ return sum + bulge.length(); });
-}
+		return (start() == end());
+	}
 
-inline float winding(const QVector2D &start, const QVector2D &end)
-{
-	return (end.x() - start.x()) * (end.y() + start.y());
-}
+	bool isPoint() const
+	{
+		assert(!m_bulges.empty());
 
-inline float winding(const Bulge &bulge)
-{
-	return winding(bulge.start(), bulge.end());
-}
+		return isClosed() && (m_bulges.size() == 1);
+	}
 
-Orientation Polyline::orientation() const
-{
-	assert(!m_bulges.empty() && isClosed());
+	bool isLine() const
+	{
+		assert(!m_bulges.empty());
 
-	const float windingSum = std::accumulate(m_bulges.begin(), m_bulges.end(), 0.0f,
-		[](float sum, const Bulge &bulge){ return sum + winding(bulge); });
+		return (m_bulges.size() == 1) && m_bulges.front().isLine();
+	}
 
-	return (windingSum > 0) ? Orientation::CW : Orientation::CCW;
-}
+	float length() const
+	{
+		assert(!m_bulges.empty());
 
-Rect Polyline::boundingRect() const
-{
-	Bulge::List::const_iterator it = m_bulges.begin();
-	const Rect firstBoundingRest = (it++)->boundingRect();
+		return std::accumulate(m_bulges.begin(), m_bulges.end(), 0.0f, [](float sum, const Bulge& bulge) {
+			return sum + bulge.length();
+		});
+	}
 
-	return std::transform_reduce(it, m_bulges.end(), firstBoundingRest, std::bit_or(),
-		[](const Bulge& bulge){
+	Orientation orientation() const
+	{
+		assert(!m_bulges.empty() && isClosed());
+
+		const float windingSum
+			= std::accumulate(m_bulges.begin(), m_bulges.end(), 0.0f, [](float sum, const Bulge& bulge) {
+				  return sum + bulge.winding();
+			  });
+
+		return (windingSum > 0) ? Orientation::CW : Orientation::CCW;
+	}
+
+	Rect boundingRect() const
+	{
+		Bulge::List::const_iterator it = m_bulges.begin();
+		const Rect firstBoundingRest = (it++)->boundingRect();
+
+		return std::transform_reduce(it, m_bulges.end(), firstBoundingRest, std::bit_or(), [](const Bulge& bulge) {
 			return bulge.boundingRect();
 		});
-}
-
-
-Polyline &Polyline::invert()
-{
-	for (Bulge &bulge : m_bulges) {
-		bulge.invert();
 	}
 
-	std::reverse(m_bulges.begin(), m_bulges.end());
+	Polyline& invert()
+	{
+		for (Bulge& bulge : m_bulges) {
+			bulge.invert();
+		}
 
-	return *this;
-}
+		std::reverse(m_bulges.begin(), m_bulges.end());
 
-Polyline Polyline::inverse() const
-{
-	Polyline inversed = *this;
-	return inversed.invert();
-}
-
-Polyline& Polyline::operator+=(const Polyline &other)
-{
-	m_bulges.insert(m_bulges.end(), other.m_bulges.begin(), other.m_bulges.end());
-
-	return *this;
-}
-
-Polyline::List Polyline::offsetted(float margin) const
-{
-	if (isPoint()) {
-		return {*this};
+		return *this;
 	}
 
-	// Offset CAVC polyline
-	std::vector<cavc::Polyline<double> > offsettedCcPolylines = cavc::parallelOffset(toCavc(), (double)margin);
+	Polyline inverse() const
+	{
+		Polyline inversed = *this;
+		return inversed.invert();
+	}
 
-	// Convert back to polylines
-	Polyline::List offsettedPolylines(offsettedCcPolylines.size());
-	std::transform(offsettedCcPolylines.begin(), offsettedCcPolylines.end(), offsettedPolylines.begin(),
-		[](const cavc::Polyline<double> &polyline) {
-			return Polyline(polyline);
+	Polyline& operator+=(const Polyline& other)
+	{
+		m_bulges.insert(m_bulges.end(), other.m_bulges.begin(), other.m_bulges.end());
+
+		return *this;
+	}
+
+	template<class Functor>
+	void forEachBulge(Functor&& functor) const
+	{
+		for (const Bulge& bulge : m_bulges) {
+			functor(bulge);
+		}
+	}
+
+	template<class Predicate>
+	bool anyBulge(Predicate&& predicate) const
+	{
+		return std::ranges::any_of(m_bulges, predicate);
+	}
+
+	template<class Functor>
+	void transformBulge(Functor&& functor)
+	{
+		for (Bulge& bulge : m_bulges) {
+			functor(bulge);
+		}
+	}
+
+	Polyline::List offsetted(float margin) const
+	{
+		if (isPoint()) {
+			return { *this };
+		}
+
+		// Offset CAVC polyline
+		std::vector<cavc::Polyline<double>> offsettedCcPolylines = cavc::parallelOffset(toCavc(), (double)margin);
+
+		// Convert back to polylines
+		Polyline::List offsettedPolylines(offsettedCcPolylines.size());
+		std::transform(offsettedCcPolylines.begin(), offsettedCcPolylines.end(), offsettedPolylines.begin(),
+					   [](const cavc::Polyline<double>& polyline) {
+						   return Polyline(polyline);
+					   });
+
+		return offsettedPolylines;
+	}
+
+	/** Holder path of a drag knife whose blade tip trails by bladeOffset: shift every bulge forward along its
+	 * tangent so the tip follows this polyline, and pivot the holder around each vertex where the tangent breaks.
+	 */
+	Polyline dragKnifeCompensated(float bladeOffset, float minimumSwivelAngle) const
+	{
+		if (isPoint()) {
+			return *this;
+		}
+
+		Bulge::List bulges;
+		std::optional<QVector2D> previousTangent;
+
+		// Below the minimum swivel angle the gap is bladeOffset * angle, closed by moving the next bulge start.
+		const auto joint = [&](const QVector2D& vertex, const QVector2D& fromTangent, const QVector2D& toTangent) {
+			const float turn = SignedAngle(fromTangent, toTangent);
+			if (std::abs(turn) > minimumSwivelAngle) {
+				bulges.push_back(Bulge::swivel(vertex, fromTangent, toTangent, turn, bladeOffset));
+			}
+		};
+
+		forEachBulge([&](const Bulge& bulge) {
+			const QVector2D startTangent = bulge.startTangent();
+			const QVector2D endTangent = bulge.endTangent();
+
+			if (previousTangent) {
+				joint(bulge.start(), *previousTangent, startTangent);
+			}
+
+			// Arc keeps its center and sweep angle, so its bulge tangent is unchanged.
+			Bulge shifted(bulge.start() + startTangent * bladeOffset, bulge.end() + endTangent * bladeOffset,
+						  bulge.tangent());
+			if (!bulges.empty()) {
+				shifted.start() = bulges.back().end();
+			}
+			bulges.push_back(shifted);
+
+			previousTangent = endTangent;
 		});
 
-	return offsettedPolylines;
-}
+		if (isClosed()) {
+			joint(start(), endTangent(), startTangent());
+			bulges.front().start() = bulges.back().end();
+		}
 
-void Polyline::transform(const QTransform &matrix)
-{
-	transformBulge([&matrix](Bulge &bulge){
-		bulge.transform(matrix);
-	});
-}
+		return Polyline(std::move(bulges));
+	}
 
-bool Polyline::operator==(const Polyline &other) const
-{
-	return m_bulges == other.m_bulges;
-}
-
-bool Polyline::equals(const Polyline &other, bool inverse) const
-{
-	if (inverse) {
-		return std::equal(m_bulges.begin(), m_bulges.end(), other.m_bulges.rbegin(), other.m_bulges.rend(), [](const Bulge& b1, const Bulge &b2){
-			return b1.equalsInversed(b2);
+	void transform(const QTransform& matrix)
+	{
+		transformBulge([&matrix](Bulge& bulge) {
+			bulge.transform(matrix);
 		});
 	}
 
-	return *this == other;
-}
+	bool operator==(const Polyline& other) const { return m_bulges == other.m_bulges; }
+
+	bool equals(const Polyline& other, bool inverse) const
+	{
+		if (inverse) {
+			return std::equal(m_bulges.begin(), m_bulges.end(), other.m_bulges.rbegin(), other.m_bulges.rend(),
+							  [](const Bulge& b1, const Bulge& b2) {
+								  return b1.equalsInversed(b2);
+							  });
+		}
+
+		return *this == other;
+	}
+};
 
 }

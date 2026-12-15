@@ -1,0 +1,33 @@
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'release/v*'
+
+jobs:
+  docker:
+    uses: ./.github/workflows/docker.yml
+    with:
+      image: mingw
+    permissions:
+      contents: read
+      packages: write
+
+  deploy:
+    needs: docker
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    container:
+      image: ${{ needs.docker.outputs.image }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Build and package
+        run: ci/buildmingw.sh
+      - name: Create Release
+        uses: ./.github/actions/release
+        with:
+          files: "dxfplotter*.zip"

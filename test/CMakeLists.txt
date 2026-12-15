@@ -3,7 +3,7 @@ include(FetchContent)
 FetchContent_Declare(
   	googletest
   	GIT_REPOSITORY https://github.com/google/googletest.git
-  	GIT_TAG release-1.11.0
+  	GIT_TAG v1.17.0
 )
 FetchContent_MakeAvailable(googletest)
 
@@ -30,6 +30,10 @@ set(SRC
 	serializer.cpp
 	simulation.cpp
 	task.cpp
+	tooloperationdragknife.cpp
+	tooloperationoffset.cpp
+	tooloperationpocket.cpp
+	utils.cpp
 	verticalspeed.cpp
 
 	exporterfixture.h
@@ -42,12 +46,13 @@ if (WITH_ORTOOLS)
 	)
 endif()
 
+add_module_library(qt-test qttest.cpp)
+target_link_libraries(qt-test PUBLIC qt-core Qt6::Test)
+
 add_executable(dxfplotter-test ${SRC} main.cpp)
 
 target_include_directories(dxfplotter-test PRIVATE ${Qt5Test_INCLUDE_DIRS})
-target_link_libraries(dxfplotter-test ${LINK_LIBRARIES} Qt6::Test gtest_main)
-
-add_coverage(dxfplotter-test)
+target_link_libraries(dxfplotter-test ${LINK_LIBRARIES} qt-test gtest_main)
 
 enable_testing()
 gtest_add_tests(TARGET dxfplotter-test)

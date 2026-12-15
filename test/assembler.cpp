@@ -1,5 +1,9 @@
 #include <gtest/gtest.h>
-#include <geometry/filter/assembler.h>
+
+import qt.core;
+import geometry.bulge;
+import geometry.filter.assembler;
+import geometry.polyline;
 
 constexpr QVector2D point1(1.2, 3.4);
 constexpr QVector2D point2(4.5, 6.7);

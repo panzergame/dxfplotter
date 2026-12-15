@@ -1,0 +1,33 @@
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  docker:
+    uses: ./.github/workflows/docker.yml
+    with:
+      image: mingw
+    permissions:
+      contents: read
+      packages: write
+
+  build:
+    needs: docker
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ needs.docker.outputs.image }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Build and package
+        run: ci/buildmingw.sh
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: dxfplotter-windows
+          # The zip is uploaded unpacked, upload-artifact zips it again
+          path: dxfplotter-*-x86_64-windows/

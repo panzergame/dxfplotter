@@ -1,8 +1,12 @@
-#include <exporterfixture.h>
-
-#include <exporter/dxfplot/exporter.h>
 
 #include <sstream>
+
+#include <exporterfixture.h>
+
+import qt.core;
+import exporter.dxfplot.exporter;
+import geometry.bulge;
+import geometry.polyline;
 
 TEST_F(ExporterFixture, shouldExportNotEmpty)
 {

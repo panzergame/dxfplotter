@@ -1,13 +1,8 @@
 set(SRC
-	exporter.cpp
 	metadata.cpp
+	exporter.cpp
 	postprocessor.cpp
-
-	exporter.h
-	metadata.h
-	postprocessor.h
 )
 
-add_library(exporter-gcode ${SRC})
-target_link_libraries(exporter-gcode PRIVATE config)
-add_coverage(exporter-gcode)
+add_module_library(exporter-gcode ${SRC} NON_MODULE_SOURCES exporterimpl.cpp)
+target_link_libraries(exporter-gcode PUBLIC qt-core common geometry model fmt::fmt PRIVATE config exporter-renderer)

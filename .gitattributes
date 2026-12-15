@@ -1,0 +1,2 @@
+# CRLF patch of CRLF headers, must not be normalized
+ci/docker/mingw/patches.patch -text

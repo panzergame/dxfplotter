@@ -1,0 +1,89 @@
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: Image to build, a folder of ci/docker
+        type: choice
+        options:
+          - ubuntu
+          - mingw
+        required: true
+  workflow_call:
+    inputs:
+      image:
+        description: Image to build, a folder of ci/docker
+        type: string
+        required: true
+    outputs:
+      image:
+        description: Full name of the image matching the current sources
+        value: ${{ jobs.docker.outputs.image }}
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    # Build and deploy workflows started by the same push need the same image, the second one reuses it
+    concurrency:
+      group: docker-${{ inputs.image }}-${{ github.ref }}
+      queue: max
+    permissions:
+      contents: read
+      packages: write
+    env:
+      REPO: ghcr.io/${{ github.repository }}/${{ inputs.image }}
+    outputs:
+      image: ${{ steps.image.outputs.name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Log into registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compute image name
+        id: image
+        env:
+          IMAGE: ${{ inputs.image }}
+        run: |
+          HASH=$(git rev-parse "HEAD:ci/docker/$IMAGE")
+          echo "name=$REPO:$HASH" >> "$GITHUB_OUTPUT"
+          if ERROR=$(docker manifest inspect "$REPO:$HASH" 2>&1 > /dev/null); then
+            echo "Reusing $REPO:$HASH"
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          # GHCR answers "denied" for a package never pushed. Any other error must not trigger a
+          # rebuild, which would overwrite the tag with different package versions.
+          elif grep -qE 'manifest unknown|name unknown|denied' <<< "$ERROR"; then
+            echo "Building $REPO:$HASH ($ERROR)"
+          else
+            echo "::error::Cannot inspect $REPO:$HASH: $ERROR"
+            exit 1
+          fi
+      - name: Compute branch tags
+        id: branch
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REPO }}
+          tags: |
+            type=ref,event=branch
+            type=raw,value=latest,enable={{is_default_branch}}
+      - name: Build and push image
+        if: steps.image.outputs.exists != 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: ci/docker/${{ inputs.image }}/
+          push: true
+          tags: ${{ steps.image.outputs.name }}
+          cache-from: |
+            ${{ steps.branch.outputs.tags }}
+            ${{ env.REPO }}:latest
+          cache-to: type=inline
+      - name: Tag image with branch
+        # Empty when dispatched on a git tag
+        if: steps.branch.outputs.tags != ''
+        env:
+          SOURCE: ${{ steps.image.outputs.name }}
+        run: |
+          mapfile -t TAGS <<< "$DOCKER_METADATA_OUTPUT_TAGS"
+          docker buildx imagetools create "${TAGS[@]/#/--tag=}" "$SOURCE"
